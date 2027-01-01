@@ -1116,13 +1116,18 @@ function saveStats(winner=null){
   localStorage.setItem("ren_stats_v18",JSON.stringify(st));
 }
 function endGame(winner){
-  if(!game?.running)return;gameGeneration++;if(resultTimer){clearTimeout(resultTimer);resultTimer=null;}saveStats(winner);AudioEngine.stopBgm();AudioEngine.ensure();SFX.play(winner==="you"?"win":"lose");clearTensionAndDanger();
+  if(!game?.running)return;
+  const wasTutorial=tutorial.active;
+  tutorialResult=wasTutorial;
+  gameGeneration++;if(resultTimer){clearTimeout(resultTimer);resultTimer=null;}
+  if(!wasTutorial)saveStats(winner);AudioEngine.stopBgm();AudioEngine.ensure();SFX.play(winner==="you"?"win":"lose");clearTensionAndDanger();
   if(winner==="you"&&P2PBridge.connected)P2PBridge.send({type:"gameover",winner:"you"});
   $("youCourse").disabled=false;$("cpuCourse").disabled=false;$("pauseBtn").classList.add("hidden");
   document.body.classList.remove("battle-lock");
   game.running=false;game.you.dead=winner!=="you";game.cpu.dead=winner!=="cpu";
   if(tick){clearInterval(tick);tick=null;}
   $("gameState").textContent="終了";render();
+  if(wasTutorial){tutorial.active=false;updateTutorialUi();}
   collapseField(winner==="you"?"cpu":"you");
   let youRes=$("youResult"),cpuRes=$("cpuResult");
   const youSub=`MAX REN ${game.you.maxRen} / SCORE ${game.you.score} / MISS ${game.you.miss}`;
@@ -1133,7 +1138,8 @@ function endGame(winner){
   cpuRes.className="result-banner show "+(winner==="cpu"?"win":"lose");
   cpuRes.querySelector(".verdict").textContent=winner==="cpu"?"WIN":"LOSE";
   cpuRes.querySelector(".sub").textContent=cpuSub;
-  $("resultVerdict").textContent=winner==="you"?"YOU WIN!":"YOU LOSE...";setMascotSrc($("resultMascot"),winner==="you"?"open":"closed");$("resultScore").textContent=game.you.score;$("resultRen").textContent=game.you.maxRen;$("resultMiss").textContent=game.you.miss;const st=loadStats();$("resultHistory").textContent=`通算 ${st.played}戦 ／ 自己最高 ${st.cpuBestRen} REN`;const generation=gameGeneration;resultTimer=setTimeout(()=>{resultTimer=null;if(generation===gameGeneration&&!game?.running&&!document.body.classList.contains("home-open")&&!$("resultDlg").open)$("resultDlg").showModal();},850);
+  $("resultVerdict").textContent=wasTutorial?(winner==="you"?"練習クリア！":"練習失敗！"):winner==="you"?"YOU WIN!":"YOU LOSE...";
+  $("rematchBtn").textContent=wasTutorial?"チュートリアルを最初から":"もう一度対戦";setMascotSrc($("resultMascot"),winner==="you"?"open":"closed");$("resultScore").textContent=game.you.score;$("resultRen").textContent=game.you.maxRen;$("resultMiss").textContent=game.you.miss;const st=loadStats();$("resultHistory").textContent=wasTutorial?"チュートリアルの結果は対戦記録に加算されません":`通算 ${st.played}戦 ／ 自己最高 ${st.cpuBestRen} REN`;const generation=gameGeneration;resultTimer=setTimeout(()=>{resultTimer=null;if(generation===gameGeneration&&!game?.running&&!document.body.classList.contains("home-open")&&!$("resultDlg").open)$("resultDlg").showModal();},850);
   BgTetris.setFallMs(4000);
   setModeControlsState();
   setTimeout(()=>{if(!game?.running&&!countingDown)setCue("PRESS SPACE","");},1600);
@@ -1287,7 +1293,9 @@ function parseCSV(text){
 
 
 const tutorial={active:false,step:0,clearsInStep:0,attacksSent:0,hardDropped:false,step3Misses:0,step3Clears:0};
+let tutorialResult=false;
 function startTutorial(){
+  tutorialResult=false;
   tutorial.active=true;tutorial.step=1;tutorial.clearsInStep=0;tutorial.attacksSent=0;tutorial.hardDropped=false;tutorial.step3Misses=0;tutorial.step3Clears=0;
   document.body.classList.remove("home-open");
   document.body.classList.add("tutorial-solo");
@@ -1335,7 +1343,7 @@ function updateTutorialUi(){
 
 function openSetup(){if(game?.running)return;if(P2PBridge.connected){P2PBridge.disconnect();const st=document.getElementById("friendStatus");if(st)st.textContent="未接続";const sb=document.getElementById("friendStartBtn");if(sb)sb.classList.add("hidden");}if($("setupCourse"))$("setupCourse").value=$("youCourse")?.value||"normal";updateSetupLabels();if($("setupDlg")&&!$("setupDlg").open)$("setupDlg").showModal();}
 function updateSetupLabels(){const ci=$("setupCourse").value;$("courseDescription").innerHTML=ci==="middle"?"MEDIUM: 約6～8文字のお題が出題されます。<br>同じお題で3回ミスするとスキップされ、おじゃまが1つ発生。おじゃまは1秒で落下し、次に打つ番になると2秒スタンして消えます。":ci==="hard"?"LONG: 約9～12文字のお題が出題されます。<br>同じお題で3回ミスするとスキップされ、おじゃまが1つ発生。おじゃまは1秒で落下し、次に打つ番になると2秒スタンして消えます。":"SHORT: 約1～5文字のお題が出題されます。<br>同じお題で3回ミスするとスキップされ、おじゃまが1つ発生。おじゃまは1秒で落下し、次に打つ番になると2秒スタンして消えます。";$("setupLevelLabel").textContent=`LV.${cpuLevelNum} ${cpuSpec(cpuLevelNum).tag}`;$("setupCourseLabel").textContent=$("setupCourse").selectedOptions[0].text.split("（")[0];const list=$("setupDrumList");if(list){list.innerHTML=$("drumList").innerHTML;list.style.transform=`translate3d(0,${-(cpuLevelNum-1)*36}px,0)`;Array.from(list.children).forEach(el=>{el.classList.toggle("active",Number(el.dataset.lv)===cpuLevelNum);el.onclick=()=>{setCpuLevel(Number(el.dataset.lv),true);updateSetupLabels();};});}}
-function goHome(){gameGeneration++;if(resultTimer){clearTimeout(resultTimer);resultTimer=null;}if(P2PBridge.connected){P2PBridge.disconnect();const st=document.getElementById("friendStatus");if(st)st.textContent="未接続";const sb=document.getElementById("friendStartBtn");if(sb)sb.classList.add("hidden");}tutorial.active=false;updateTutorialUi();if(game?.running&&game.paused){$("pauseDlg").close();$("homeConfirmDlg").showModal();return;}if(tick){clearInterval(tick);tick=null;}if(countdownRaf){cancelAnimationFrame(countdownRaf);countdownRaf=null;}countingDown=false;AudioEngine.stopBgm();if(game)game.running=false;["setupDlg","pauseDlg","resultDlg"].forEach(id=>{if($(id).open)$(id).close();});$("battleMain").classList.add("hidden");$("homeScreen").classList.remove("hidden");document.body.classList.add("home-open");const hs=loadStats();$("homeRecord").textContent=`PLAY ${hs.played||0} ／ BEST ${hs.cpuBestRen||0} REN`;$("pauseBtn").classList.add("hidden");$("ghostCue").classList.add("hidden");}
+function goHome(){tutorialResult=false;gameGeneration++;if(resultTimer){clearTimeout(resultTimer);resultTimer=null;}if(P2PBridge.connected){P2PBridge.disconnect();const st=document.getElementById("friendStatus");if(st)st.textContent="未接続";const sb=document.getElementById("friendStartBtn");if(sb)sb.classList.add("hidden");}tutorial.active=false;updateTutorialUi();if(game?.running&&game.paused){$("pauseDlg").close();$("homeConfirmDlg").showModal();return;}if(tick){clearInterval(tick);tick=null;}if(countdownRaf){cancelAnimationFrame(countdownRaf);countdownRaf=null;}countingDown=false;AudioEngine.stopBgm();if(game)game.running=false;["setupDlg","pauseDlg","resultDlg"].forEach(id=>{if($(id).open)$(id).close();});$("battleMain").classList.add("hidden");$("homeScreen").classList.remove("hidden");document.body.classList.add("home-open");const hs=loadStats();$("homeRecord").textContent=`PLAY ${hs.played||0} ／ BEST ${hs.cpuBestRen||0} REN`;$("pauseBtn").classList.add("hidden");$("ghostCue").classList.add("hidden");}
 function enterBattle(){$("homeScreen").classList.add("hidden");$("battleMain").classList.remove("hidden");document.body.classList.remove("home-open");$("youCourse").value=$("setupCourse").value;$("cpuCourse").value=$("setupCourse").value;resetGame();if($("setupDlg").open)$("setupDlg").close();beginCountdown();}
 
 document.addEventListener("keydown",e=>{
@@ -1370,7 +1378,7 @@ document.addEventListener("keydown",e=>{
   AudioEngine.ensure();
   if(e.code==="Space"||e.key===" "){
     e.preventDefault();if(e.repeat)return;
-    if($("resultDlg").open){$("resultDlg").close();resetGame();beginCountdown();return;}
+    if($("resultDlg").open){$("resultDlg").close();if(tutorialResult){startTutorial();return;}resetGame();beginCountdown();return;}
     if($("pauseDlg").open||$("homeConfirmDlg").open||$("soundDlg").open)return;
     if(game&&!game.running&&($("youResult").classList.contains("show")||$("cpuResult").classList.contains("show")))return;
     if($("setupDlg").open){enterBattle();return;}
@@ -1541,7 +1549,7 @@ let mascotBlink=setInterval(()=>{
 $("homeTutorial").onclick=startTutorial;$("homeSettings").onclick=()=>{syncSoundSettings();$("soundDlg").showModal();};
 $("setupStart").onclick=enterBattle;$("setupBack").onclick=()=>$('setupDlg').close();$("setupCourse").onchange=updateSetupLabels;document.querySelectorAll("[data-setup-lv]").forEach(btn=>btn.onclick=()=>{setCpuLevel(Number(btn.dataset.setupLv),true);updateSetupLabels();});$("setupDrumWrap").addEventListener("wheel",e=>{e.preventDefault();setCpuLevel(cpuLevelNum+(e.deltaY>0?1:-1),true);updateSetupLabels();},{passive:false});
 $("resumeBtn").onclick=resumeGame;$("quitBtn").onclick=()=>{$("pauseDlg").close();$("homeConfirmDlg").showModal();};
-$("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});if($("helpDlg"))$("helpDlg").addEventListener("close",()=>{if(game?.running&&game.paused&&!$("pauseDlg").open)$("pauseDlg").showModal();});$("rematchBtn").onclick=()=>{$('resultDlg').close();resetGame();beginCountdown();};$("resultHomeBtn").onclick=goHome;$("confirmHomeBtn").onclick=()=>{ $("homeConfirmDlg").close();if(tick){clearInterval(tick);tick=null;}game.running=false;goHome();};$("cancelHomeBtn").onclick=()=>{$("homeConfirmDlg").close();if(game?.running){game.paused=true;$("pauseDlg").showModal();}};
+$("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});if($("helpDlg"))$("helpDlg").addEventListener("close",()=>{if(game?.running&&game.paused&&!$("pauseDlg").open)$("pauseDlg").showModal();});$("rematchBtn").onclick=()=>{$('resultDlg').close();if(tutorialResult){startTutorial();return;}resetGame();beginCountdown();};$("resultHomeBtn").onclick=goHome;$("confirmHomeBtn").onclick=()=>{ $("homeConfirmDlg").close();if(tick){clearInterval(tick);tick=null;}game.running=false;goHome();};$("cancelHomeBtn").onclick=()=>{$("homeConfirmDlg").close();if(game?.running){game.paused=true;$("pauseDlg").showModal();}};
 
 </script>
 
@@ -1605,11 +1613,12 @@ $("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});i
   const origEndGame = window.endGame;
   if(typeof origEndGame === "function"){
     window.endGame = function(winner){
+      const wasTutorial=tutorial.active;
       if(winner === "you" && !P2PBridge.connected && !tutorial.active){
         saveLevelClear(cpuLevelNum);
       }
       origEndGame(winner);
-      if(!P2PBridge.connected && !tutorial.active){
+      if(!P2PBridge.connected && !wasTutorial){
         const d = loadExtendedStats();
         const cnt = (d.levelClears && d.levelClears[String(cpuLevelNum)]) || 0;
         const hist = document.getElementById("resultHistory");
