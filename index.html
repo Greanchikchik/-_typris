@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17152b">
+<link rel="icon" type="image/png" sizes="512x512" href="typeris-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="typeris-icon.png">
 <meta name="description" content="タイプリス（TYPERIS）は、タイピングで勝負する無料のバトルゲーム！CPUとの対戦でRENをつないで、楽しくタイピングに挑戦しよう。初心者から上級者まで、誰でも気軽に楽しめます。">
 <meta name="keywords" content="タイプリス, TYPERIS, タイピングゲーム, タイピング対戦, 無料タイピング, CPU対戦">
 <meta property="og:title" content="タイプリス - TYPERIS | 無料タイピングバトル">
 <meta property="og:description" content="タイピングで勝負する無料のバトルゲーム！CPUとの対戦でRENをつないで、初心者から上級者まで気軽に楽しもう。">
 <meta property="og:type" content="website">
 <title>タイプリス - TYPERIS | 無料タイピングバトル</title>
+<meta name="google-site-verification" content="MIOQKohjiX26ru_2YLPwD84V-E94dD-nJdwOpsgzkhA" />
 <style>
 :root{
   --bg:#17152b;--panel:#25234a;--line:#7770a8;--text:#fff8d8;--muted:#c5c0df;
@@ -302,7 +306,7 @@ body.tutorial-solo .player.cpu{display:none}
 <canvas id="bgTetris"></canvas><div id="renMilestone" class="ren-milestone"></div>
 <section class="home-screen" id="homeScreen">
  <div class="home-sub">8-BIT ARCADE PRESENTS</div><div class="home-title">REN!<br>TYPING BATTLE</div>
- <div class="home-stage"><div><img class="mascot" id="homeMascotImg" src="ryokukyoku_open.webp" onerror="this.onerror=null;this.dataset.fallbackOnly='1';this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20132%20132%27%3E%3Crect%20width%3D%27132%27%20height%3D%27132%27%20rx%3D%2712%27%20fill%3D%27%231d3d35%27%20stroke%3D%27%238cff8c%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2768%27%20r%3D%2738%27%20fill%3D%27%238cff8c%27/%3E%3Crect%20x%3D%2746%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Crect%20x%3D%2776%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Cpath%20d%3D%27M54%2078q12%2014%2024%200z%27%20fill%3D%27%23ff5268%27/%3E%3C/svg%3E'" alt="りょくきょくちゃん" title="タップで色変更" data-mascot-state="open"><div class="home-chara-tip" id="homeCharaLabel">タップで色変更</div></div><div class="home-menu">
+ <div class="home-stage"><div><img class="mascot" id="homeMascotImg" src="ryokukyoku_open.webp" onerror="this.onerror=null;this.dataset.fallbackOnly='1';this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20132%20132%27%3E%3Crect%20width%3D%27132%27%20height%3D%27132%27%20rx%3D%2712%27%20fill%3D%27%231d3d35%27%20stroke%3D%27%238cff8c%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2768%27%20r%3D%2738%27%20fill%3D%27%238cff8c%27/%3E%3Crect%20x%3D%2746%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Crect%20x%3D%2776%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Cpath%20d%3D%27M54%2078q12%2014%2024%200z%27%20fill%3D%27%23ff5268%27/%3E%3C/svg%3E'" alt="まるまる" title="タップで色変更" data-mascot-state="open"><div class="home-chara-tip" id="homeCharaLabel">タップで色変更</div></div><div class="home-menu">
  <button class="menu-btn primary" id="homeCpu"><span>▶ CPU対戦</span><small>PLAY NOW</small></button>
  <button class="menu-btn" id="homeFriend"><span>♟ フレンド対戦（1vs1）</span><small>ROOM CODE</small></button>
  <button class="menu-btn" id="homeCard"><span>★ クリアカード</span><small>SAVE / VIEW</small></button>
@@ -428,10 +432,10 @@ body.tutorial-solo .player.cpu{display:none}
 <section class="setup-card"><h3>CPU LEVEL</h3><div class="drum-wrap" id="setupDrumWrap"><div class="drum-selector"></div><div class="drum-list" id="setupDrumList"></div></div><div class="drum-actions" style="margin-top:8px"><button data-setup-lv="1">LV.1</button><button data-setup-lv="25">25</button><button data-setup-lv="50">50</button><button data-setup-lv="75">75</button><button data-setup-lv="100">100</button></div><p class="muted" id="setupLevelLabel" style="text-align:center">LV.25 NORMAL</p></section>
 <section class="setup-card course"><h3>MOJI COURSE</h3><label class="field"><span class="muted">文字数コース</span><select id="setupCourse"><option value="normal">SHORT（1～5文字）</option><option value="middle">MEDIUM（6～8文字）</option><option value="hard">LONG（9～12文字）</option></select></label><p class="muted" id="courseDescription" style="margin-top:14px;text-align:center">約1～5文字のお題が出題されます。<br>同じお題で3回ミスするとスキップされ、おじゃまが1つ発生。おじゃまは1秒で落下し、次に打つ番になると2秒スタンして消えます。</p><strong id="setupCourseLabel" style="display:block;text-align:center;color:#8cff8c;font-size:20px;margin-top:8px">NORMAL</strong></section></div>
 <div class="setup-actions"><button class="big-action" id="setupStart">対戦スタート！</button><button class="secondary-action" id="setupBack">もどる</button></div></div></dialog>
-<dialog id="pauseDlg" class="pixel-dialog"><div class="pause-layout"><h2 class="dialog-title">PAUSE!</h2><img class="pause-mascot" src="ryokukyoku_closed.webp" onerror="this.onerror=null;this.dataset.fallbackOnly='1';this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20132%20132%27%3E%3Crect%20width%3D%27132%27%20height%3D%27132%27%20rx%3D%2712%27%20fill%3D%27%231d3d35%27%20stroke%3D%27%238cff8c%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2768%27%20r%3D%2738%27%20fill%3D%27%238cff8c%27/%3E%3Crect%20x%3D%2746%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Crect%20x%3D%2776%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Cpath%20d%3D%27M54%2078q12%2014%2024%200z%27%20fill%3D%27%23ff5268%27/%3E%3C/svg%3E'" alt="りょくきょくちゃん" data-mascot-state="closed"><div class="pause-actions"><button class="big-action" id="resumeBtn">▶ 再開</button><button class="secondary-action" id="quitBtn">ホームへ戻る</button></div></div></dialog>
+<dialog id="pauseDlg" class="pixel-dialog"><div class="pause-layout"><h2 class="dialog-title">PAUSE!</h2><img class="pause-mascot" src="ryokukyoku_closed.webp" onerror="this.onerror=null;this.dataset.fallbackOnly='1';this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20132%20132%27%3E%3Crect%20width%3D%27132%27%20height%3D%27132%27%20rx%3D%2712%27%20fill%3D%27%231d3d35%27%20stroke%3D%27%238cff8c%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2768%27%20r%3D%2738%27%20fill%3D%27%238cff8c%27/%3E%3Crect%20x%3D%2746%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Crect%20x%3D%2776%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Cpath%20d%3D%27M54%2078q12%2014%2024%200z%27%20fill%3D%27%23ff5268%27/%3E%3C/svg%3E'" alt="まるまる" data-mascot-state="closed"><div class="pause-actions"><button class="big-action" id="resumeBtn">▶ 再開</button><button class="secondary-action" id="quitBtn">ホームへ戻る</button></div></div></dialog>
 <dialog id="homeConfirmDlg" class="pixel-dialog"><div class="pause-layout"><h2 class="dialog-title">ホームに戻りますか？</h2><p>この対戦は終了します。</p><div class="setup-actions"><button class="big-action" id="confirmHomeBtn">ホームに戻る</button><button class="secondary-action" id="cancelHomeBtn">対戦に戻る</button></div></div></dialog>
 <dialog id="soundDlg" class="pixel-dialog"><div class="pause-layout"><h2 class="dialog-title">SOUND SETTINGS</h2><p><label><input type="checkbox" id="soundBgm"> BGM</label>　<label><input type="checkbox" id="soundSe"> 効果音</label></p><p>音量　<input id="soundVolume" type="range" min="0" max="100" step="10"></p><button class="big-action" id="soundClose">決定</button></div></dialog>
-<dialog id="resultDlg" class="pixel-dialog"><div class="result-layout"><div class="result-verdict" id="resultVerdict">WIN!</div><img class="pause-mascot" id="resultMascot" src="ryokukyoku_open.webp" onerror="this.onerror=null;this.dataset.fallbackOnly='1';this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20132%20132%27%3E%3Crect%20width%3D%27132%27%20height%3D%27132%27%20rx%3D%2712%27%20fill%3D%27%231d3d35%27%20stroke%3D%27%238cff8c%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2768%27%20r%3D%2738%27%20fill%3D%27%238cff8c%27/%3E%3Crect%20x%3D%2746%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Crect%20x%3D%2776%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Cpath%20d%3D%27M54%2078q12%2014%2024%200z%27%20fill%3D%27%23ff5268%27/%3E%3C/svg%3E'" alt="りょくきょくちゃん" data-mascot-state="open"><div class="result-stats"><div><b id="resultScore">0</b><small>SCORE</small></div><div><b id="resultRen">0</b><small>MAX REN</small></div><div><b id="resultMiss">0</b><small>MISS</small></div></div><p id="resultHistory" class="muted"></p><div class="setup-actions"><button class="big-action" id="rematchBtn">もう一度対戦</button><button class="secondary-action" id="resultHomeBtn">ホームへ戻る</button></div></div></dialog>
+<dialog id="resultDlg" class="pixel-dialog"><div class="result-layout"><div class="result-verdict" id="resultVerdict">WIN!</div><img class="pause-mascot" id="resultMascot" src="ryokukyoku_open.webp" onerror="this.onerror=null;this.dataset.fallbackOnly='1';this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20132%20132%27%3E%3Crect%20width%3D%27132%27%20height%3D%27132%27%20rx%3D%2712%27%20fill%3D%27%231d3d35%27%20stroke%3D%27%238cff8c%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2768%27%20r%3D%2738%27%20fill%3D%27%238cff8c%27/%3E%3Crect%20x%3D%2746%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Crect%20x%3D%2776%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Cpath%20d%3D%27M54%2078q12%2014%2024%200z%27%20fill%3D%27%23ff5268%27/%3E%3C/svg%3E'" alt="まるまる" data-mascot-state="open"><div class="result-stats"><div><b id="resultScore">0</b><small>SCORE</small></div><div><b id="resultRen">0</b><small>MAX REN</small></div><div><b id="resultMiss">0</b><small>MISS</small></div></div><p id="resultHistory" class="muted"></p><div class="setup-actions"><button class="big-action" id="rematchBtn">もう一度対戦</button><button class="secondary-action" id="resultHomeBtn">ホームへ戻る</button></div></div></dialog>
 
 
 
@@ -638,7 +642,9 @@ const P2PBridge={
   },
   disconnect(){
     if(this.channel){this.channel.close();this.channel=null;}
-    this.connected=false;syncModeUi();
+    this.connected=false;
+    this.room="";
+    syncModeUi();
     if(game&&!game.running)resetGame();
     setModeControlsState();
   },
@@ -883,7 +889,7 @@ function spawn(side){
   if(side.pending>0){
     side.pending--;
     // おじゃまは文字入力のお題ではなく、列に積まれる障害物。
-    item={word:"おじゃま",reading:"",extra:[],romas:[],typed:"",garbage:true,missCount:0,fallMs:Math.max(350,Math.round((game?.fallMs||4000)/2))};
+    item={word:"おじゃま",reading:"",extra:[],romas:[],typed:"",garbage:true,missCount:0,fallMs:1000};
   }else{item=side.queue||makeItem(side.course);side.queue=makeItem(side.course);}
   side.fall={item,y:0};
 }
@@ -913,7 +919,7 @@ function updateActiveGarbage(key,now=performance.now()){
   // おじゃまが一番下＝次に処理する位置へ来た瞬間に2秒スタン開始。
   if(!s.garbageStunUntil){
     s.garbageStunUntil=now+2000;
-    if(key==="you")$("feedback").textContent="硬直中…";
+    if(key==="you")$("feedback").textContent="おじゃま！最下段で2秒間硬直中…";
     SFX.play("land");
   }else if(now>=s.garbageStunUntil){
     s.stack.shift();
@@ -933,7 +939,7 @@ function hardDrop(key="you"){
   SFX.play("harddrop");
   const stackEl=$(key+"Stack");stackEl.classList.add("impact");
   setTimeout(()=>stackEl.classList.remove("impact"),180);
-  if(tutorial.active&&key==="you"&&tutorial.step===3){tutorial.hardDropped=true;tutorial.step=4;cpuLevelNum=1;syncModeUi();if(!game.cpu.fall)spawn(game.cpu);updateTutorialUi();}
+  if(tutorial.active&&key==="you"&&tutorial.step===2){tutorial.hardDropped=true;tutorial.step=3;tutorial.step3Misses=0;tutorial.step3Clears=0;updateTutorialUi();}
   if(!landFall(key))render();
 }
 
@@ -952,8 +958,7 @@ function loop(){
     updateActiveGarbage(key);
     let s=game[key];if(s.dead||!s.fall)continue;
     let target=(14-s.stack.length)/14;
-    const gFallMs=Math.max(350,(s.fall.item.fallMs||Math.round(game.fallMs/2)));
-    s.fall.y=Math.min(target,s.fall.y+(s.fall.item.garbage?dt/(gFallMs*Math.max(target,0.001)):dt/game.fallMs));
+    s.fall.y=Math.min(target,s.fall.y+(s.fall.item.garbage?dt/(1000*Math.max(target,0.001)):dt/game.fallMs));
     if(s.fall.y>=target&&landFall(key))return;
   }
   if(!P2PBridge.connected)cpuAct(dt);
@@ -975,10 +980,13 @@ function missItem(side,item,who){
   if(item.missCount>=3){
     side.stack.shift();side.pending++;side.miss=0;
     if(who==="you"){
-      $("feedback").textContent="3回ミス！おじゃまが落ちてくる！";
+      $("feedback").textContent="3回ミス！おじゃまが落ちてくる！（落下スピード÷2）";
       if(tutorial.active&&tutorial.step===3){
-        tutorial.step=4;cpuLevelNum=1;syncModeUi();
-        if(!game.cpu.fall)spawn(game.cpu);
+        tutorial.step3Misses++;
+        if(tutorial.step3Misses>=1){
+          tutorial.step=4;cpuLevelNum=1;syncModeUi();
+          if(!game.cpu.fall)spawn(game.cpu);
+        }
         updateTutorialUi();
       }
     }
@@ -989,7 +997,7 @@ function missItem(side,item,who){
 function keyInput(k){
   if(!game?.running||game.paused||game.you.dead)return;
   let item=active(game.you);if(!item)return;
-  if(item.garbage||performance.now()<(game.you.garbageStunUntil||0)){$("feedback").textContent="少し待ってね";return;}
+  if(item.garbage||performance.now()<(game.you.garbageStunUntil||0)){$("feedback").textContent="おじゃま処理中！少し待ってね";return;}
   if(k==="Backspace"){item.typed=item.typed.slice(0,-1);SFX.play("type");render();return;}
   if(k==="Unidentified"||k==="Process"){$("feedback").textContent="IME OFF 推奨（半角英数で入力）";$("youPanel").classList.add("ime-warn");return;}
   $("youPanel").classList.remove("ime-warn");
@@ -1025,8 +1033,20 @@ function clearItem(s,who){
   triggerRenMilestone(who,s.ren);
   if(who==="you"&&s.ren!==10&&s.ren!==25&&s.ren!==50)$("feedback").textContent="GOOD! REN "+s.ren;
   if(tutorial.active&&who==="you"){
-    if(tutorial.step===1){tutorial.step=2;updateTutorialUi();}
-    else if(tutorial.step===2){tutorial.clearsInStep++;}
+    if(tutorial.step===1){
+      tutorial.step=2;tutorial.clearsInStep=0;updateTutorialUi();
+    }else if(tutorial.step===2){
+      tutorial.clearsInStep=Math.min(3,tutorial.clearsInStep+1);
+      updateTutorialUi();
+    }else if(tutorial.step===3){
+      tutorial.step3Clears++;
+      if(tutorial.step3Clears>=2){
+        tutorial.step=4;cpuLevelNum=1;syncModeUi();
+        if(!game.cpu.fall)spawn(game.cpu);
+        $("feedback").textContent="間違えずに突破！そのままCPU演習へ進んだよ";
+      }
+      updateTutorialUi();
+    }
   }
   let pop=$(who+"Stack").children[14-s.stack.length];
   if(pop){pop.classList.add("pop");setTimeout(()=>pop.classList.remove("pop"),260);}
@@ -1042,7 +1062,7 @@ function clearItem(s,who){
       let target=who==="you"?"cpu":"you";game[target].pending+=rem;
       if(who==="you"&&P2PBridge.connected)P2PBridge.send({type:"attack",count:rem});
       launchAttack(who,target,rem);
-      if(tutorial.active&&who==="you"&&tutorial.step===2){tutorial.attacksSent++;tutorial.step=3;updateTutorialUi();}
+      if(tutorial.active&&who==="you"&&tutorial.step===2){tutorial.attacksSent++;tutorial.clearsInStep=3;tutorial.step=3;tutorial.step3Misses=0;tutorial.step3Clears=0;updateTutorialUi();}
     }
   }
 }
@@ -1195,7 +1215,7 @@ function renderSide(key){
   if(key==="you"){
     const isGarbage=!!(cur&&cur.garbage);
     const isStunned=isGarbage&&s.garbageStunUntil>0;
-    $("nowWord").textContent=cur?(isGarbage?(isStunned?"■ 硬直中 ■":"■ おじゃま ■"):cur.word):"---";
+    $("nowWord").textContent=cur?(isGarbage?(isStunned?"■ おじゃま硬直中 ■":"■ おじゃま ■"):cur.word):"---";
     $("nowReading").textContent=cur?(isGarbage?"読み：スタン中":"読み："+cur.reading):"読み：---";
     if(cur&&!isGarbage){
       const base=cur.romas[0]||"";
@@ -1288,9 +1308,9 @@ function parseCSV(text){
 
 
 
-const tutorial={active:false,step:0,clearsInStep:0,attacksSent:0,hardDropped:false};
+const tutorial={active:false,step:0,clearsInStep:0,attacksSent:0,hardDropped:false,step3Misses:0,step3Clears:0};
 function startTutorial(){
-  tutorial.active=true;tutorial.step=1;tutorial.clearsInStep=0;tutorial.attacksSent=0;tutorial.hardDropped=false;
+  tutorial.active=true;tutorial.step=1;tutorial.clearsInStep=0;tutorial.attacksSent=0;tutorial.hardDropped=false;tutorial.step3Misses=0;tutorial.step3Clears=0;
   document.body.classList.remove("home-open");
   document.body.classList.add("tutorial-solo");
   $("homeScreen").classList.add("hidden");
@@ -1321,23 +1341,23 @@ function updateTutorialUi(){
   if(!tutorial.active){$("tutorialBox").classList.add("hidden");document.body.classList.remove("tutorial-solo");return;}
   if(tutorial.step===1){
     stepEl.textContent="TUTORIAL 1 / 4 — 基本入力";
-    msgEl.textContent="画面に出たお題を1つ打ち切ってみよう！";
+    msgEl.textContent="画面に出たお題を1つ打ち切ってみよう！（一時停止：ESC）";
   }else if(tutorial.step===2){
     stepEl.textContent=`TUTORIAL 2 / 4 — 攻撃を出そう（${tutorial.clearsInStep}/3問）`;
-    msgEl.textContent="お題を4回連続で打つとゲージが満タンになり、相手におじゃまを発射できるよ！";
+    msgEl.textContent="さっきの1回分とあわせてゲージがたまるよ！あと3回お題を打つと満タンになり、相手におじゃまを発射できるよ。Spaceでハードドロップしてテンポよく打つこともできるよ。";
   }else if(tutorial.step===3){
-    stepEl.textContent="TUTORIAL 3 / 4 — おじゃま（ミス3回）";
-    msgEl.textContent="Spaceでハードドロップしてみよう";
+    stepEl.textContent="TUTORIAL 3 / 4 — おじゃま体験（ミス3回）";
+    msgEl.textContent="わざと3回ミスしてみよう！お題が消えておじゃまが1個降ってくるよ。おじゃまは最下段に来ると2秒間硬直してから消えるよ（間違えずに2問クリアしても次へ進めるので詰まりません）。";
   }else if(tutorial.step===4){
     document.body.classList.remove("tutorial-solo");
-    stepEl.textContent="TUTORIAL 4 / 4 — 実戦（CPU LV.1）";
-    msgEl.textContent="最後は LV.1 のCPUと実戦！同じお題で3回ミスするとおじゃまが自分のところにふるよ！勝ってチュートリアル完了を目指そう！";
+    stepEl.textContent="TUTORIAL 4 / 4 — CPU演習（LV.1）";
+    msgEl.textContent="最後は CPU LV.1 と演習！実戦の感覚をつかんでみよう。";
   }
 }
 
-function openSetup(){if(game?.running)return;if($("setupCourse"))$("setupCourse").value=$("youCourse")?.value||"normal";updateSetupLabels();if($("setupDlg")&&!$("setupDlg").open)$("setupDlg").showModal();}
+function openSetup(){if(game?.running)return;if(P2PBridge.connected){P2PBridge.disconnect();const st=document.getElementById("friendStatus");if(st)st.textContent="未接続";const sb=document.getElementById("friendStartBtn");if(sb)sb.classList.add("hidden");}if($("setupCourse"))$("setupCourse").value=$("youCourse")?.value||"normal";updateSetupLabels();if($("setupDlg")&&!$("setupDlg").open)$("setupDlg").showModal();}
 function updateSetupLabels(){const ci=$("setupCourse").value;$("courseDescription").innerHTML=ci==="middle"?"MEDIUM: 約6～8文字のお題が出題されます。<br>同じお題で3回ミスするとスキップされ、おじゃまが1つ発生。おじゃまは1秒で落下し、次に打つ番になると2秒スタンして消えます。":ci==="hard"?"LONG: 約9～12文字のお題が出題されます。<br>同じお題で3回ミスするとスキップされ、おじゃまが1つ発生。おじゃまは1秒で落下し、次に打つ番になると2秒スタンして消えます。":"SHORT: 約1～5文字のお題が出題されます。<br>同じお題で3回ミスするとスキップされ、おじゃまが1つ発生。おじゃまは1秒で落下し、次に打つ番になると2秒スタンして消えます。";$("setupLevelLabel").textContent=`LV.${cpuLevelNum} ${cpuSpec(cpuLevelNum).tag}`;$("setupCourseLabel").textContent=$("setupCourse").selectedOptions[0].text.split("（")[0];const list=$("setupDrumList");if(list){list.innerHTML=$("drumList").innerHTML;list.style.transform=`translate3d(0,${-(cpuLevelNum-1)*36}px,0)`;Array.from(list.children).forEach(el=>{el.classList.toggle("active",Number(el.dataset.lv)===cpuLevelNum);el.onclick=()=>{setCpuLevel(Number(el.dataset.lv),true);updateSetupLabels();};});}}
-function goHome(){tutorial.active=false;updateTutorialUi();if(game?.running&&game.paused){$("pauseDlg").close();$("homeConfirmDlg").showModal();return;}if(tick){clearInterval(tick);tick=null;}if(countdownRaf){cancelAnimationFrame(countdownRaf);countdownRaf=null;}countingDown=false;AudioEngine.stopBgm();if(game)game.running=false;["setupDlg","pauseDlg","resultDlg"].forEach(id=>{if($(id).open)$(id).close();});$("battleMain").classList.add("hidden");$("homeScreen").classList.remove("hidden");document.body.classList.add("home-open");const hs=loadStats();$("homeRecord").textContent=`PLAY ${hs.played||0} ／ BEST ${hs.cpuBestRen||0} REN`;$("pauseBtn").classList.add("hidden");$("ghostCue").classList.add("hidden");}
+function goHome(){if(P2PBridge.connected){P2PBridge.disconnect();const st=document.getElementById("friendStatus");if(st)st.textContent="未接続";const sb=document.getElementById("friendStartBtn");if(sb)sb.classList.add("hidden");}tutorial.active=false;updateTutorialUi();if(game?.running&&game.paused){$("pauseDlg").close();$("homeConfirmDlg").showModal();return;}if(tick){clearInterval(tick);tick=null;}if(countdownRaf){cancelAnimationFrame(countdownRaf);countdownRaf=null;}countingDown=false;AudioEngine.stopBgm();if(game)game.running=false;["setupDlg","pauseDlg","resultDlg"].forEach(id=>{if($(id).open)$(id).close();});$("battleMain").classList.add("hidden");$("homeScreen").classList.remove("hidden");document.body.classList.add("home-open");const hs=loadStats();$("homeRecord").textContent=`PLAY ${hs.played||0} ／ BEST ${hs.cpuBestRen||0} REN`;$("pauseBtn").classList.add("hidden");$("ghostCue").classList.add("hidden");}
 function enterBattle(){$("homeScreen").classList.add("hidden");$("battleMain").classList.remove("hidden");document.body.classList.remove("home-open");$("youCourse").value=$("setupCourse").value;$("cpuCourse").value=$("setupCourse").value;resetGame();$("setupDlg").close();beginCountdown();}
 
 document.addEventListener("keydown",e=>{
@@ -1427,7 +1447,7 @@ $("volBtn").onclick=()=>{
   if(v>0&&AudioEngine.bgmEnabled&&game?.running&&!game.paused)AudioEngine.startBgm(game.fallMs);
   if(v===0)AudioEngine.stopBgm();
 };
-$("modeCpu").onclick=()=>{P2PBridge.disconnect();resetGame();};
+$("modeCpu").onclick=()=>{P2PBridge.disconnect();const st=document.getElementById("friendStatus");if(st)st.textContent="未接続";const sb=document.getElementById("friendStartBtn");if(sb)sb.classList.add("hidden");resetGame();};
 $("youCourse").onchange=()=>playCourseSlot("you",$("youCourse"),$("youCoursePill"));
 $("cpuCourse").onchange=()=>playCourseSlot("cpu",$("cpuCourse"),$("cpuCoursePill"));
 $("pauseBtn").onclick=togglePause;
@@ -1450,7 +1470,7 @@ $("soundBgm").onchange=e=>{AudioEngine.bgmEnabled=e.target.checked;saveSoundSett
 buildDrum();BgTetris.init();syncModeUi();resetGame();const hs=loadStats();$("homeRecord").textContent=`PLAY ${hs.played||0} ／ BEST ${hs.cpuBestRen||0} REN`;document.body.classList.add("home-open");$("battleMain").classList.add("hidden");$("homeScreen").classList.remove("hidden");
 
 const CHARA_COLORS={
-  green:{label:"みどり（りょくきょく）",body:"#8cff8c",bg:"#1d3d35",stroke:"#8cff8c",filter:"none"},
+  green:{label:"みどり",body:"#8cff8c",bg:"#1d3d35",stroke:"#8cff8c",filter:"none"},
   sky:{label:"そら",body:"#72d6ff",bg:"#18334a",stroke:"#72d6ff",filter:"hue-rotate(95deg) saturate(1.15)"},
   gold:{label:"きん",body:"#ffe45c",bg:"#3d3316",stroke:"#ffe45c",filter:"hue-rotate(-45deg) saturate(1.25)"},
   sakura:{label:"さくら",body:"#ff9aa8",bg:"#421c2c",stroke:"#ff9aa8",filter:"hue-rotate(175deg) saturate(1.15)"}
@@ -1730,7 +1750,7 @@ $("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});i
 
     ctx.fillStyle = "#8cff8c";
     ctx.font = "12px 'Courier New', monospace";
-    ctx.fillText("RYOKUKYOKU PRESENTS — GitHub Pages Edition", 40, 326);
+    ctx.fillText("RYOKUKYOKU PRESENTS — TYPERIS Edition", 40, 326);
   }
 
   const homeCardBtn = document.getElementById("homeCard");
@@ -1794,10 +1814,16 @@ $("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});i
   const friendDisconnectBtn = document.getElementById("friendDisconnectBtn");
   if(friendDisconnectBtn){
     friendDisconnectBtn.onclick = ()=>{
+      if(typeof canSwitchMode === "function" && !canSwitchMode()){
+        if(friendStatusEl) friendStatusEl.textContent = "対戦中は切り替えられません。終了またはホームへ戻ってから切断してください。";
+        return;
+      }
       P2PBridge.disconnect();
-      friendStatusEl.textContent = "未接続";
-      friendStartBtn.classList.add("hidden");
+      if(friendStatusEl) friendStatusEl.textContent = "未接続（CPU戦に戻りました）";
+      if(friendStartBtn) friendStartBtn.classList.add("hidden");
+      if(hostCodeEl) hostCodeEl.textContent = "------";
       friendDlg.close();
+      if(typeof openSetup === "function") openSetup();
     };
   }
 })();
