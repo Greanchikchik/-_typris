@@ -67,7 +67,15 @@ button.active-mode{background:#8c6a18;border-color:var(--gold);color:var(--gold)
 
 header,main,dialog{position:relative;z-index:1}
 header{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:4px solid var(--tension-border);background:rgba(37,35,74,.94);box-shadow:0 4px 0 #090817;gap:10px;flex-wrap:wrap}
-.logo{font-weight:1000;letter-spacing:2px;font-size:20px}.logo span{color:var(--gold)}
+.logo{
+  margin:0;
+  font-weight:1000;
+  letter-spacing:2px;
+  font-size:20px;
+}
+.logo span{
+  color:var(--gold);
+}
 .top-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 
 main{max-width:1120px;margin:12px auto;padding:0 14px}
@@ -345,13 +353,12 @@ body.tutorial-solo .player.cpu{display:none}
 
 
 <header>
-  <div class="logo">REN! <span>TYPING BATTLE</span></div>
+  <h1 class="logo">RYOKUKYOKU PRESENTS <span>タイプリス</span></h1>
   <div class="top-actions">
     <button id="modeCpu" class="active-mode">CPU戦</button>
     <button id="bgmToggle">BGM: ON</button>
     <button id="seToggle">SE: ON</button>
     <button id="volBtn">VOL: 100%</button>
-
   </div>
 </header>
 
