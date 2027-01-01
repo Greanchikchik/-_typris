@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="タイテト">
-<meta property="og:title" content="タイテト（TYPERIS）｜無料タイピングゲーム">
+<meta property="og:title" content="タイテト（TAITETO）｜無料タイピングゲーム">
 <meta property="og:description" content="CPUとタイピングで勝負！RENをつないで勝利を目指そう。無料で遊べるタイピングバトルゲーム、タイテト！">
 <meta property="og:url" content="https://greanchikchik.github.io/-_typris/">
 <meta property="og:image" content="https://greanchikchik.github.io/-_typris/typeris-ogp.png">
@@ -29,7 +29,7 @@
 
 <!-- SNS共有用 -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="タイテト（TYPERIS）">
+<meta name="twitter:title" content="タイテト（TAITETO）">
 <meta name="twitter:description" content="CPUとタイピングで勝負！無料のタイピングバトルゲーム！">
 <meta name="twitter:image" content="https://greanchikchik.github.io/-_typris/typeris-icon.png">
 
@@ -1697,7 +1697,7 @@ $("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});i
     // Header
     ctx.fillStyle = "#ffe45c";
     ctx.font = "bold 28px 'Courier New', monospace";
-    ctx.fillText("TYPERIS CLEAR CARD", 40, 68);
+    ctx.fillText("TAITETO CLEAR CARD", 40, 68);
     ctx.fillStyle = "#9be8ff";
     ctx.font = "bold 14px 'Courier New', monospace";
     ctx.fillText(`ID: ${pid}`, 40, 94);
@@ -1742,7 +1742,7 @@ $("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});i
 
     ctx.fillStyle = "#8cff8c";
     ctx.font = "12px 'Courier New', monospace";
-    ctx.fillText("RYOKUKYOKU PRESENTS — TYPERIS Edition", 40, 326);
+    ctx.fillText("RYOKUKYOKU PRESENTS — TAITETO Edition", 40, 326);
   }
 
   const homeCardBtn = document.getElementById("homeCard");
@@ -1761,7 +1761,7 @@ $("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});i
       const canvas = document.getElementById("clearCardCanvas");
       if(!canvas) return;
       const a = document.createElement("a");
-      a.download = `TYPERIS_${getOrCreatePlayerId()}.png`;
+      a.download = `TAITETO_${getOrCreatePlayerId()}.png`;
       a.href = canvas.toDataURL("image/png");
       a.click();
     };
