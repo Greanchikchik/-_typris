@@ -1347,7 +1347,7 @@ function updateTutorialUi(){
     msgEl.textContent="さっきの1回分とあわせてゲージがたまるよ！あと3回お題を打つと満タンになり、相手におじゃまを発射できるよ。Spaceでハードドロップしてテンポよく打つこともできるよ。";
   }else if(tutorial.step===3){
     stepEl.textContent="TUTORIAL 3 / 4 — おじゃま体験（ミス3回）";
-    msgEl.textContent="わざと3回ミスしてみよう！お題が消えておじゃまが1個降ってくるよ。おじゃまは最下段に来ると2秒間硬直してから消えるよ（間違えずに2問クリアしても次へ進めるので詰まりません）。";
+    msgEl.textContent="わざと3回ミスしてみよう！お題が消えておじゃまが1個降ってくるよ。おじゃまは最下段に来ると2秒間硬直してから消えるよ（詰んだらSpace!）。";
   }else if(tutorial.step===4){
     document.body.classList.remove("tutorial-solo");
     stepEl.textContent="TUTORIAL 4 / 4 — CPU演習（LV.1）";
