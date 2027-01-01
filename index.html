@@ -1149,7 +1149,7 @@ function renderSide(key){
   if(key==="you"){
     const isGarbage=!!(cur&&cur.garbage);
     const isStunned=isGarbage&&s.garbageStunUntil>0;
-    $("nowWord").textContent=cur?(isGarbage?(isStunned?"■ おじゃま硬直中 ■":"■ おじゃま ■"):cur.word):"---";
+    $("nowWord").textContent=cur?(isGarbage?(isStunned?"■ 硬直中 ■":"■ ーーー ■"):cur.word):"---";
     $("nowReading").textContent=cur?(isGarbage?"読み：スタン中":"読み："+cur.reading):"読み：---";
     if(cur&&!isGarbage){
       const base=cur.romas[0]||"";
