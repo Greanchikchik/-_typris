@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17152b">
 <link rel="icon" type="image/png" sizes="512x512" href="typeris-icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="typeris-icon.png">
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="description" content="タイプリス（TYPERIS）は、タイピングで勝負する無料のバトルゲーム！CPUとの対戦でRENをつないで、楽しくタイピングに挑戦しよう。初心者から上級者まで、誰でも気軽に楽しめます。">
 <meta name="keywords" content="タイプリス, TYPERIS, タイピングゲーム, タイピング対戦, 無料タイピング, CPU対戦">
 <meta property="og:title" content="タイプリス - TYPERIS | 無料タイピングバトル">
 <meta property="og:description" content="タイピングで勝負する無料のバトルゲーム！CPUとの対戦でRENをつないで、初心者から上級者まで気軽に楽しもう。">
 <meta property="og:type" content="website">
+<meta property="og:image" content="typeris-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="typeris-icon.png">
 <title>タイプリス - TYPERIS | 無料タイピングバトル</title>
 <meta name="google-site-verification" content="MIOQKohjiX26ru_2YLPwD84V-E94dD-nJdwOpsgzkhA" />
 <style>
@@ -299,16 +303,21 @@ body.tutorial-solo .player.cpu{display:none}
 .code-display{font-size:28px;font-weight:1000;letter-spacing:6px;color:var(--gold);background:#0d0c20;border:3px solid var(--gold);padding:10px;text-align:center;margin:8px 0;user-select:all}
 .clear-count-note{font-size:12px;color:#8cff8c;margin-top:6px;text-align:center}
 
+
+  .environment-footer{position:relative;z-index:3;max-width:1040px;margin:24px auto 16px;padding:16px 18px;border:2px solid #7770a8;background:#17152b;color:#c5c0df;font-size:12px;line-height:1.8;text-shadow:none}
+  .environment-footer h2{font-size:15px;color:#ffe45c;margin:0 0 6px}
+  .environment-footer p{margin:5px 0}
+  .environment-footer strong{color:#fff8d8}
 </style>
 </head>
 <body>
 <div hidden aria-hidden="true"><span id="modeLabel"></span><span id="netBadge"></span><span id="fallSpeed"></span><span id="gameState"></span></div>
 <canvas id="bgTetris"></canvas><div id="renMilestone" class="ren-milestone"></div>
 <section class="home-screen" id="homeScreen">
- <div class="home-sub">RYOKUKYOKU PRESENTS</div><div class="home-title">REN!<br>TYPRIS</div>
+ <div class="home-sub">8-BIT ARCADE PRESENTS</div><div class="home-title">REN!<br>TYPING BATTLE</div>
  <div class="home-stage"><div><img class="mascot" id="homeMascotImg" src="ryokukyoku_open.webp" onerror="this.onerror=null;this.dataset.fallbackOnly='1';this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20132%20132%27%3E%3Crect%20width%3D%27132%27%20height%3D%27132%27%20rx%3D%2712%27%20fill%3D%27%231d3d35%27%20stroke%3D%27%238cff8c%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2768%27%20r%3D%2738%27%20fill%3D%27%238cff8c%27/%3E%3Crect%20x%3D%2746%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Crect%20x%3D%2776%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Cpath%20d%3D%27M54%2078q12%2014%2024%200z%27%20fill%3D%27%23ff5268%27/%3E%3C/svg%3E'" alt="まるまる" title="タップで色変更" data-mascot-state="open"><div class="home-chara-tip" id="homeCharaLabel">タップで色変更</div></div><div class="home-menu">
  <button class="menu-btn primary" id="homeCpu"><span>▶ CPU対戦</span><small>PLAY NOW</small></button>
- <button class="menu-btn" id="homeFriend"><span>♟ フレンド対戦（1vs1）</span><small>ROOM CODE</small></button>
+ <button class="menu-btn" id="homeFriend" disabled aria-disabled="true" title="現在開発中です"><span>♟ 対人対戦（実装予定）</span><small>COMING SOON</small></button>
  <button class="menu-btn" id="homeCard"><span>★ クリアカード</span><small>SAVE / VIEW</small></button>
  <button class="menu-btn" id="homeTutorial"><span>▣ チュートリアル</span><small>PRACTICE</small></button></div></div>
  <div class="home-foot"><button id="homeSettings">♪ サウンド設定</button></div><div id="homeRecord" class="home-sub"></div><div class="home-sub">PRESS START TO CHALLENGE THE CPU</div>
@@ -316,7 +325,7 @@ body.tutorial-solo .player.cpu{display:none}
 
 
 <header>
-  <div class="logo">REN! <span>TYPERIS</span></div>
+  <div class="logo">REN! <span>TYPING BATTLE</span></div>
   <div class="top-actions">
     <button id="modeCpu" class="active-mode">CPU戦</button>
     <button id="bgmToggle">BGM: ON</button>
@@ -622,48 +631,16 @@ function setModeControlsState(){
 }
 const clientId="p_"+Math.random().toString(36).slice(2,8);
 const P2PBridge={
-  channel:null,room:"",connected:false,
-  connect(room){
-    if(!canSwitchMode()){
-      if($("p2pStatus"))$("p2pStatus").textContent="対戦中は通信対戦へ切り替えられません（終了後に接続してください）";
-      return;
-    }
-    this.disconnect();
-    this.room=(room||"REN-ROOM-01").trim();
-    if(typeof BroadcastChannel!=="undefined"){
-      this.channel=new BroadcastChannel("ren_battle_"+this.room);
-      this.channel.onmessage=ev=>this.handleMessage(ev.data);
-      this.connected=true;
-      this.channel.postMessage({type:"hello",from:clientId});
-    }
-    syncModeUi();
-    if(game&&!game.running)resetGame();
-    setModeControlsState();
-  },
-  disconnect(){
-    if(this.channel){this.channel.close();this.channel=null;}
-    this.connected=false;
-    this.room="";
-    syncModeUi();
-    if(game&&!game.running)resetGame();
-    setModeControlsState();
-  },
-  send(payload){
-    if(this.connected&&this.channel)this.channel.postMessage({...payload,from:clientId,room:this.room});
-  },
-  handleMessage(msg){
-    if(!msg||msg.from===clientId)return;
-    if(msg.type==="attack"&&game?.running){game.you.pending+=msg.count||1;launchAttack("cpu","you",msg.count||1);render();}
-    else if(msg.type==="gameover"&&game?.running){endGame(msg.winner==="you"?"cpu":"you");}
-  }
+  connected:false,room:"",disconnect(){this.connected=false;this.room="";},
+  send(){},connect(){},handleMessage(){}
 };
-
 const DEFAULT=[
 ["お祭り","おまつり"],["音楽","おんがく"],["学校","がっこう"],["友達","ともだち"],["電車","でんしゃ"],["図書館","としょかん"],["自転車","じてんしゃ"],["コンピューター","こんぴゅーたー"],["練習","れんしゅう"],["挑戦","ちょうせん"],["東京","とうきょう"],["日本語","にほんご"],["タイピング","たいぴんぐ"],["桜","さくら"],["青空","あおぞら"],["時計","とけい"],["旅行","りょこう"],["教室","きょうしつ"],["新聞","しんぶん"],["写真","しゃしん"],["茶碗","ちゃわん"],["切手","きって"],["地図","ちず"],["明日","あした"],["昨日","きのう"],["今日","きょう"],["図工","ずこう"],["体育","たいいく"],["美術","びじゅつ"],["科学","かがく"],["歴史","れきし"],["世界","せかい"],["宇宙","うちゅう"],["冒険","ぼうけん"],["勝利","しょうり"],["速度","そくど"],["集中","しゅうちゅう"],["希望","きぼう"],["未来","みらい"],["星空","ほしぞら"],["海辺","うみべ"],["山道","やまみち"],["料理","りょうり"],["果物","くだもの"],["動物","どうぶつ"],["図鑑","ずかん"],["音読","おんどく"],["漢字","かんじ"],["問題","もんだい"],["解答","かいとう"],["成功","せいこう"],["失敗","しっぱい"],["安全","あんぜん"],["元気","げんき"],["笑顔","えがお"],["仲間","なかま"],["約束","やくそく"],["時間","じかん"],["自由","じゆう"],["努力","どりょく"],["発見","はっけん"],["世界一","せかいいち"],["高得点","こうとくてん"],["連続","れんぞく"],["最速","さいそく"],["強敵","きょうてき"],["反撃","はんげき"],["勝負","しょうぶ"],["大逆転","だいぎゃくてん"]
  ,
 ["朝","あさ"],["昼","ひる"],["夜","よる"],["夕方","ゆうがた"],["今朝","けさ"],["毎日","まいにち"],["毎週","まいしゅう"],["毎月","まいつき"],["毎年","まいとし"],["春","はる"],["夏","なつ"],["秋","あき"],["冬","ふゆ"],["季節","きせつ"],["天気","てんき"],["晴れ","はれ"],["雨","あめ"],["雪","ゆき"],["風","かぜ"],["雲","くも"],["雷","かみなり"],["気温","きおん"],["自然","しぜん"],["植物","しょくぶつ"],["花火","はなび"],["向日葵","ひまわり"],["紅葉","こうよう"],["桜並木","さくらなみき"],["公園","こうえん"],["広場","ひろば"],["駅前","えきまえ"],["交差点","こうさてん"],["道路","どうろ"],["信号","しんごう"],["歩道","ほどう"],["階段","かいだん"],["建物","たてもの"],["玄関","げんかん"],["窓","まど"],["廊下","ろうか"],["台所","だいどころ"],["冷蔵庫","れいぞうこ"],["洗濯","せんたく"],["掃除","そうじ"],["食事","しょくじ"],["朝食","ちょうしょく"],["昼食","ちゅうしょく"],["夕食","ゆうしょく"],["弁当","べんとう"],["お菓子","おかし"],["牛乳","ぎゅうにゅう"],["野菜","やさい"],["白菜","はくさい"],["人参","にんじん"],["玉葱","たまねぎ"],["林檎","りんご"],["苺","いちご"],["葡萄","ぶどう"],["桃","もも"],["西瓜","すいか"],["バナナ","ばなな"],["肉料理","にくりょうり"],["味噌汁","みそしる"],["卵焼き","たまごやき"],["おにぎり","おにぎり"],["図書室","としょしつ"],["職員室","しょくいんしつ"],["体育館","たいいくかん"],["校庭","こうてい"],["黒板","こくばん"],["教科書","きょうかしょ"],["筆箱","ふでばこ"],["鉛筆","えんぴつ"],["消しゴム","けしごむ"],["定規","じょうぎ"],["宿題","しゅくだい"],["授業","じゅぎょう"],["休み時間","やすみじかん"],["給食","きゅうしょく"],["合唱","がっしょう"],["合奏","がっそう"],["音楽会","おんがくかい"],["発表会","はっぴょうかい"],["文化祭","ぶんかさい"],["体育祭","たいいくさい"],["部活動","ぶかつどう"],["吹奏楽","すいそうがく"],["美術館","びじゅつかん"],["博物館","はくぶつかん"],["水族館","すいぞくかん"],["動物園","どうぶつえん"],["映画館","えいがかん"],["遊園地","ゆうえんち"],["図書館前","としょかんまえ"],["新幹線","しんかんせん"],["飛行機","ひこうき"],["自動車","じどうしゃ"],["船旅","ふなたび"],["切符","きっぷ"],["乗り換え","のりかえ"],["旅行先","りょこうさき"],["観光地","かんこうち"],["地球","ちきゅう"],["太陽","たいよう"],["月明かり","つきあかり"],["流れ星","ながれぼし"],["銀河","ぎんが"],["惑星","わくせい"],["星座","せいざ"],["望遠鏡","ぼうえんきょう"],["実験","じっけん"],["観察","かんさつ"],["研究","けんきゅう"],["記録","きろく"],["資料","しりょう"],["情報","じょうほう"],["計画","けいかく"],["準備","じゅんび"],["確認","かくにん"],["整理","せいり"],["説明","せつめい"],["質問","しつもん"],["答え","こたえ"],["意見","いけん"],["感想","かんそう"],["理由","りゆう"],["方法","ほうほう"],["結果","けっか"],["原因","げんいん"],["目標","もくひょう"],["達成","たっせい"],["成長","せいちょう"],["挑戦者","ちょうせんしゃ"],["応援","おうえん"],["協力","きょうりょく"],["友情","ゆうじょう"],["信頼","しんらい"],["感謝","かんしゃ"],["笑い声","わらいごえ"],["思い出","おもいで"],["宝物","たからもの"],["秘密","ひみつ"],["不思議","ふしぎ"],["本当","ほんとう"],["大切","たいせつ"],["丁寧","ていねい"],["簡単","かんたん"],["複雑","ふくざつ"],["正確","せいかく"],["便利","べんり"],["快適","かいてき"],["健康","けんこう"],["休憩","きゅうけい"],["睡眠","すいみん"],["運動","うんどう"],["散歩","さんぽ"],["水泳","すいえい"],["卓球","たっきゅう"],["野球","やきゅう"],["サッカー","さっかー"],["バスケット","ばすけっと"],["将棋","しょうぎ"],["囲碁","いご"],["読書","どくしょ"],["写真撮影","しゃしんさつえい"],["動画編集","どうがへんしゅう"],["電子メール","でんしめーる"],["画面表示","がめんひょうじ"],["入力速度","にゅうりょくそくど"],["文字入力","もじにゅうりょく"],["練習問題","れんしゅうもんだい"],["集中力","しゅうちゅうりょく"],["判断力","はんだんりょく"],["反射神経","はんしゃしんけい"],["一生懸命","いっしょうけんめい"],["七転八起","しちてんはっき"],["十人十色","じゅうにんといろ"],["一期一会","いちごいちえ"],["温故知新","おんこちしん"]].map(([word,reading])=>({word:word.trim(),reading:reading.trim(),extra:[]}));
 
 let dictionary=loadDict(),game=null,tick=null,countdownRaf=null,countingDown=false,hitFreezeUntil=0;
+  let pauseStartedAt=0,resultTimer=null,gameGeneration=0;
 let cpuLevelNum=25,drumSpinTimer=null;
 const slotTimers={you:null,cpu:null};
 const VOL_STEPS=[1.0,0.6,0.3,0];let volIdx=0;
@@ -741,7 +718,7 @@ function romanCandidates(reading,extra=[]){
       opts=base.map(x=>x[0]).filter(x=>/[bcdfghjklmpqrstvwxyz]/.test(x));
       if(!opts.length)opts=["xtu","ltu"];i++;
     }else if(i+1<s.length&&COMBO[s.slice(i,i+2)]){opts=COMBO[s.slice(i,i+2)];i+=2;}
-    else if(ch==="ん"){opts=(i===s.length-1)?["nn","xn"]:["n","nn","xn","n'"];i++;}
+    else if(ch==="ん"){opts=(i===s.length-1)?["n","nn","xn"]:(/^[あいうえおやゆよなにぬねの]/.test(s[i+1])?["nn","xn","n'"]:["n","nn","xn","n'"]);i++;}
     else{opts=MAP[ch]||[];i++;}
     if(!opts.length)opts=[ch];
     states=states.flatMap(a=>opts.map(b=>a+b));
@@ -830,6 +807,7 @@ function clearTensionAndDanger(){
 }
 
 function resetGame(){
+  gameGeneration++;if(resultTimer){clearTimeout(resultTimer);resultTimer=null;}
   if(tick){clearInterval(tick);tick=null;}
   if(countdownRaf){cancelAnimationFrame(countdownRaf);countdownRaf=null;}
   countingDown=false;
@@ -881,8 +859,8 @@ function startBattle(){
   if(tick)clearInterval(tick);tick=setInterval(loop,50);setModeControlsState();render();
 }
 
-function togglePause(){if(!game?.running)return;if(!game.paused){game.paused=true;$("gameState").textContent="一時停止";$("pauseBtn").textContent="再開";AudioEngine.stopBgm();$("pauseDlg").showModal();}else resumeGame();}
-function resumeGame(){if(!game?.running)return;game.paused=false;game.start=Date.now()-game.elapsed;$("gameState").textContent="対戦中";$("pauseBtn").textContent="一時停止（esc）";if($("pauseDlg").open)$("pauseDlg").close();if(AudioEngine.bgmEnabled)AudioEngine.startBgm(game.fallMs);}
+function togglePause(){if(!game?.running)return;if(!game.paused){pauseStartedAt=performance.now();game.paused=true;$("gameState").textContent="一時停止";$("pauseBtn").textContent="再開";AudioEngine.stopBgm();$("pauseDlg").showModal();}else resumeGame();}
+function resumeGame(){if(!game?.running)return;const pausedFor=game.paused?Math.max(0,performance.now()-pauseStartedAt):0;for(const side of [game.you,game.cpu]){if(side.garbageStunUntil)side.garbageStunUntil+=pausedFor;}hitFreezeUntil+=pausedFor;game.paused=false;game.start=Date.now()-game.elapsed;$("gameState").textContent="対戦中";$("pauseBtn").textContent="一時停止（esc）";if($("pauseDlg").open)$("pauseDlg").close();if(AudioEngine.bgmEnabled)AudioEngine.startBgm(game.fallMs);}
 
 function spawn(side){
   let item;
@@ -939,7 +917,7 @@ function hardDrop(key="you"){
   SFX.play("harddrop");
   const stackEl=$(key+"Stack");stackEl.classList.add("impact");
   setTimeout(()=>stackEl.classList.remove("impact"),180);
-  if(tutorial.active&&key==="you"&&tutorial.step===2){tutorial.hardDropped=true;tutorial.step=3;tutorial.step3Misses=0;tutorial.step3Clears=0;updateTutorialUi();}
+  if(tutorial.active&&key==="you"&&tutorial.step===2){tutorial.hardDropped=true;updateTutorialUi();}
   if(!landFall(key))render();
 }
 
@@ -978,9 +956,9 @@ function missItem(side,item,who){
   if(who==="you")$("feedback").textContent="MISS! "+item.missCount+"/3";
   $(who+"Panel").classList.add("hit");setTimeout(()=>$(who+"Panel").classList.remove("hit"),280);
   if(item.missCount>=3){
-    side.stack.shift();side.pending++;side.miss=0;
+    side.stack.shift();side.pending++;
     if(who==="you"){
-      $("feedback").textContent="3回ミス！おじゃまが落ちてくる！（落下スピード÷2）";
+      $("feedback").textContent="3回ミス！おじゃまが1秒で落下！最下段に来ると2秒間入力できません";
       if(tutorial.active&&tutorial.step===3){
         tutorial.step3Misses++;
         if(tutorial.step3Misses>=1){
@@ -1059,7 +1037,7 @@ function clearItem(s,who){
     const cancel=Math.min(s.pending,n);s.pending-=cancel;const rem=n-cancel;
     if(cancel>0&&who==="you"){SFX.play("cancel");$("feedback").textContent="OFFSET -"+cancel+"!";}
     if(rem>0){
-      let target=who==="you"?"cpu":"you";game[target].pending+=rem;
+      let target=who==="you"?"cpu":"you";if(!P2PBridge.connected)game[target].pending+=rem;
       if(who==="you"&&P2PBridge.connected)P2PBridge.send({type:"attack",count:rem});
       launchAttack(who,target,rem);
       if(tutorial.active&&who==="you"&&tutorial.step===2){tutorial.attacksSent++;tutorial.clearsInStep=3;tutorial.step=3;tutorial.step3Misses=0;tutorial.step3Clears=0;updateTutorialUi();}
@@ -1138,7 +1116,7 @@ function saveStats(winner=null){
   localStorage.setItem("ren_stats_v18",JSON.stringify(st));
 }
 function endGame(winner){
-  saveStats(winner);AudioEngine.stopBgm();AudioEngine.ensure();SFX.play(winner==="you"?"win":"lose");clearTensionAndDanger();
+  if(!game?.running)return;gameGeneration++;if(resultTimer){clearTimeout(resultTimer);resultTimer=null;}saveStats(winner);AudioEngine.stopBgm();AudioEngine.ensure();SFX.play(winner==="you"?"win":"lose");clearTensionAndDanger();
   if(winner==="you"&&P2PBridge.connected)P2PBridge.send({type:"gameover",winner:"you"});
   $("youCourse").disabled=false;$("cpuCourse").disabled=false;$("pauseBtn").classList.add("hidden");
   document.body.classList.remove("battle-lock");
@@ -1155,7 +1133,7 @@ function endGame(winner){
   cpuRes.className="result-banner show "+(winner==="cpu"?"win":"lose");
   cpuRes.querySelector(".verdict").textContent=winner==="cpu"?"WIN":"LOSE";
   cpuRes.querySelector(".sub").textContent=cpuSub;
-  $("resultVerdict").textContent=winner==="you"?"YOU WIN!":"YOU LOSE...";setMascotSrc($("resultMascot"),winner==="you"?"open":"closed");$("resultScore").textContent=game.you.score;$("resultRen").textContent=game.you.maxRen;$("resultMiss").textContent=game.you.miss;const st=loadStats();$("resultHistory").textContent=`通算 ${st.played}戦 ／ 自己最高 ${st.cpuBestRen} REN`;setTimeout(()=>{if(!$("resultDlg").open)$("resultDlg").showModal();},850);
+  $("resultVerdict").textContent=winner==="you"?"YOU WIN!":"YOU LOSE...";setMascotSrc($("resultMascot"),winner==="you"?"open":"closed");$("resultScore").textContent=game.you.score;$("resultRen").textContent=game.you.maxRen;$("resultMiss").textContent=game.you.miss;const st=loadStats();$("resultHistory").textContent=`通算 ${st.played}戦 ／ 自己最高 ${st.cpuBestRen} REN`;const generation=gameGeneration;resultTimer=setTimeout(()=>{resultTimer=null;if(generation===gameGeneration&&!game?.running&&!document.body.classList.contains("home-open")&&!$("resultDlg").open)$("resultDlg").showModal();},850);
   BgTetris.setFallMs(4000);
   setModeControlsState();
   setTimeout(()=>{if(!game?.running&&!countingDown)setCue("PRESS SPACE","");},1600);
@@ -1244,7 +1222,7 @@ function renderSide(key){
     if(i<mc)cls+=mc>=2?" warn":" hit";
     pipsHtml+=`<span class="${cls}"></span>`;
   }
-  $(key+"Miss").innerHTML=`${mc}<span class="miss-pips">${pipsHtml}</span>`;
+  $(key+"Miss").innerHTML=`${s.miss}<span class="miss-pips" title="現在のお題のミス: ${mc}/3">${pipsHtml}</span>`;
   $(key+"Panel").classList.toggle("miss-lockout",false);
   $(key+"Panel").classList.toggle("danger",s.stack.length>=10);
 }
@@ -1347,7 +1325,7 @@ function updateTutorialUi(){
     msgEl.textContent="さっきの1回分とあわせてゲージがたまるよ！あと3回お題を打つと満タンになり、相手におじゃまを発射できるよ。Spaceでハードドロップしてテンポよく打つこともできるよ。";
   }else if(tutorial.step===3){
     stepEl.textContent="TUTORIAL 3 / 4 — おじゃま体験（ミス3回）";
-    msgEl.textContent="わざと3回ミスしてみよう！お題が消えておじゃまが1個降ってくるよ。おじゃまは最下段に来ると2秒間硬直してから消えるよ（詰んだらSpace!）。";
+    msgEl.textContent="わざと3回ミスしてみよう！お題が消えておじゃまが1個降ってくるよ。おじゃまは最下段に来ると2秒間硬直してから消えるよ（間違えずに2問クリアしても次へ進めるので詰まりません）。";
   }else if(tutorial.step===4){
     document.body.classList.remove("tutorial-solo");
     stepEl.textContent="TUTORIAL 4 / 4 — CPU演習（LV.1）";
@@ -1357,8 +1335,8 @@ function updateTutorialUi(){
 
 function openSetup(){if(game?.running)return;if(P2PBridge.connected){P2PBridge.disconnect();const st=document.getElementById("friendStatus");if(st)st.textContent="未接続";const sb=document.getElementById("friendStartBtn");if(sb)sb.classList.add("hidden");}if($("setupCourse"))$("setupCourse").value=$("youCourse")?.value||"normal";updateSetupLabels();if($("setupDlg")&&!$("setupDlg").open)$("setupDlg").showModal();}
 function updateSetupLabels(){const ci=$("setupCourse").value;$("courseDescription").innerHTML=ci==="middle"?"MEDIUM: 約6～8文字のお題が出題されます。<br>同じお題で3回ミスするとスキップされ、おじゃまが1つ発生。おじゃまは1秒で落下し、次に打つ番になると2秒スタンして消えます。":ci==="hard"?"LONG: 約9～12文字のお題が出題されます。<br>同じお題で3回ミスするとスキップされ、おじゃまが1つ発生。おじゃまは1秒で落下し、次に打つ番になると2秒スタンして消えます。":"SHORT: 約1～5文字のお題が出題されます。<br>同じお題で3回ミスするとスキップされ、おじゃまが1つ発生。おじゃまは1秒で落下し、次に打つ番になると2秒スタンして消えます。";$("setupLevelLabel").textContent=`LV.${cpuLevelNum} ${cpuSpec(cpuLevelNum).tag}`;$("setupCourseLabel").textContent=$("setupCourse").selectedOptions[0].text.split("（")[0];const list=$("setupDrumList");if(list){list.innerHTML=$("drumList").innerHTML;list.style.transform=`translate3d(0,${-(cpuLevelNum-1)*36}px,0)`;Array.from(list.children).forEach(el=>{el.classList.toggle("active",Number(el.dataset.lv)===cpuLevelNum);el.onclick=()=>{setCpuLevel(Number(el.dataset.lv),true);updateSetupLabels();};});}}
-function goHome(){if(P2PBridge.connected){P2PBridge.disconnect();const st=document.getElementById("friendStatus");if(st)st.textContent="未接続";const sb=document.getElementById("friendStartBtn");if(sb)sb.classList.add("hidden");}tutorial.active=false;updateTutorialUi();if(game?.running&&game.paused){$("pauseDlg").close();$("homeConfirmDlg").showModal();return;}if(tick){clearInterval(tick);tick=null;}if(countdownRaf){cancelAnimationFrame(countdownRaf);countdownRaf=null;}countingDown=false;AudioEngine.stopBgm();if(game)game.running=false;["setupDlg","pauseDlg","resultDlg"].forEach(id=>{if($(id).open)$(id).close();});$("battleMain").classList.add("hidden");$("homeScreen").classList.remove("hidden");document.body.classList.add("home-open");const hs=loadStats();$("homeRecord").textContent=`PLAY ${hs.played||0} ／ BEST ${hs.cpuBestRen||0} REN`;$("pauseBtn").classList.add("hidden");$("ghostCue").classList.add("hidden");}
-function enterBattle(){$("homeScreen").classList.add("hidden");$("battleMain").classList.remove("hidden");document.body.classList.remove("home-open");$("youCourse").value=$("setupCourse").value;$("cpuCourse").value=$("setupCourse").value;resetGame();$("setupDlg").close();beginCountdown();}
+function goHome(){gameGeneration++;if(resultTimer){clearTimeout(resultTimer);resultTimer=null;}if(P2PBridge.connected){P2PBridge.disconnect();const st=document.getElementById("friendStatus");if(st)st.textContent="未接続";const sb=document.getElementById("friendStartBtn");if(sb)sb.classList.add("hidden");}tutorial.active=false;updateTutorialUi();if(game?.running&&game.paused){$("pauseDlg").close();$("homeConfirmDlg").showModal();return;}if(tick){clearInterval(tick);tick=null;}if(countdownRaf){cancelAnimationFrame(countdownRaf);countdownRaf=null;}countingDown=false;AudioEngine.stopBgm();if(game)game.running=false;["setupDlg","pauseDlg","resultDlg"].forEach(id=>{if($(id).open)$(id).close();});$("battleMain").classList.add("hidden");$("homeScreen").classList.remove("hidden");document.body.classList.add("home-open");const hs=loadStats();$("homeRecord").textContent=`PLAY ${hs.played||0} ／ BEST ${hs.cpuBestRen||0} REN`;$("pauseBtn").classList.add("hidden");$("ghostCue").classList.add("hidden");}
+function enterBattle(){$("homeScreen").classList.add("hidden");$("battleMain").classList.remove("hidden");document.body.classList.remove("home-open");$("youCourse").value=$("setupCourse").value;$("cpuCourse").value=$("setupCourse").value;resetGame();if($("setupDlg").open)$("setupDlg").close();beginCountdown();}
 
 document.addEventListener("keydown",e=>{
   // ESC is always handled first: pause, resume, or close the setup screen.
@@ -1375,7 +1353,7 @@ document.addEventListener("keydown",e=>{
   // Home: Up/Down moves between available menu choices; Enter activates (Space does not open CPU setup).
   if(document.body.classList.contains("home-open")&&!$("setupDlg").open){
     if(e.code==="Space"||e.key===" "){e.preventDefault();return;}
-    const opts=[$("homeCpu"),$("homeTutorial"),$("homeSettings")];
+    const opts=[$("homeCpu"),$("homeCard"),$("homeTutorial"),$("homeSettings")];
     if(e.key==="ArrowDown"||e.key==="ArrowUp"){
       e.preventDefault();let i=opts.indexOf(document.activeElement);
       i=i<0?(e.key==="ArrowDown"?0:opts.length-1):(i+(e.key==="ArrowDown"?1:opts.length-1))%opts.length;
@@ -1477,8 +1455,8 @@ const CHARA_COLORS={
 };
 let charaColorKey=localStorage.getItem("ren_chara_color")||"green";
 if(!CHARA_COLORS[charaColorKey])charaColorKey="green";
-function mascotFallbackDataUrl(state){
-  const pal=CHARA_COLORS[charaColorKey]||CHARA_COLORS.green;
+function mascotFallbackDataUrl(state,colorKey=charaColorKey){
+  const pal=CHARA_COLORS[colorKey]||CHARA_COLORS.green;
   const eyes=state==="closed"
     ?'<path d="M44 62h14M74 62h14" stroke="#181633" stroke-width="5" stroke-linecap="square"/>'
     :'<rect x="46" y="54" width="10" height="14" fill="#181633"/><rect x="76" y="54" width="10" height="14" fill="#181633"/><rect x="49" y="57" width="4" height="4" fill="#fff"/>';
@@ -1499,8 +1477,8 @@ function applyBattleMascots(youStreak=0,oppStreak=0){
   const yPal=CHARA_COLORS[charaColorKey]||CHARA_COLORS.green;
   const cPal=CHARA_COLORS[cpuCharaColorKey]||CHARA_COLORS.sky;
   const yImg=$("youCharaImg"),cImg=$("cpuCharaImg");
-  if(yImg){yImg.style.filter=yPal.filter;setMascotSrc(yImg,"open");}
-  if(cImg){cImg.style.filter=cPal.filter;setMascotSrc(cImg,"open");}
+  if(yImg){setMascotSrc(yImg,"open",charaColorKey);}
+  if(cImg){setMascotSrc(cImg,"open",cpuCharaColorKey);}
   const yc=$("youCharaCorner"),cc=$("cpuCharaCorner");
   if(yc){yc.classList.remove("streak-5","streak-10");if(youStreak>=10)yc.classList.add("streak-10");else if(youStreak>=5)yc.classList.add("streak-5");}
   if(cc){cc.classList.remove("streak-5","streak-10");if(oppStreak>=10)cc.classList.add("streak-10");else if(oppStreak>=5)cc.classList.add("streak-5");}
@@ -1511,8 +1489,7 @@ function applyCharaColor(key,animate=false){
   localStorage.setItem("ren_chara_color",key);
   const pal=CHARA_COLORS[key];
   document.querySelectorAll(".mascot,.pause-mascot").forEach(img=>{
-    img.style.filter=pal.filter;
-    if(img.dataset.mascotState)setMascotSrc(img,img.dataset.mascotState);
+    if(img.dataset.mascotState)setMascotSrc(img,img.dataset.mascotState,key);
   });
   const lbl=$("homeCharaLabel");
   if(lbl)lbl.textContent=`色: ${pal.label}（タップで変更）`;
@@ -1527,20 +1504,16 @@ function applyCharaColor(key,animate=false){
     }
   }
 }
-function setMascotSrc(el,state){
+function setMascotSrc(el,state,colorKey=null){
   if(!el)return;
+  const key=colorKey || (el.id==="cpuCharaImg"?cpuCharaColorKey:charaColorKey);
   el.dataset.mascotState=state;
-  const target=state==="closed"?"ryokukyoku_closed.webp":"ryokukyoku_open.webp";
-  el.onerror=()=>{
-    el.onerror=null;
-    el.src=mascotFallbackDataUrl(state);
-  };
-  if(el.dataset.fallbackOnly==="1"){
-    el.src=mascotFallbackDataUrl(state);
-    return;
-  }
-  el.addEventListener("error",()=>{el.dataset.fallbackOnly="1";},{once:true});
-  el.src=target;
+  el.dataset.colorKey=key;
+  // Exact palette colors, without hue-rotate filters or asynchronous image races.
+  el.onload=null;
+  el.onerror=null;
+  el.style.filter="none";
+  el.src=mascotFallbackDataUrl(state,key);
 }
 document.querySelectorAll("[data-chara]").forEach(btn=>{
   btn.onclick=()=>{
@@ -1572,6 +1545,12 @@ $("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});i
 
 </script>
 
+<footer class="environment-footer" id="environmentFooter" aria-label="動作環境">
+<h2>動作環境</h2>
+<p><strong>CPU対戦：</strong>JavaScriptが有効な最新版のMicrosoft Edge / Google Chromeを推奨。PCではIMEをオフにして半角英数字でプレイしてください。</p>
+<p><strong>対人対戦：</strong>現在は未実装です。将来のアップデートで対応予定です。現時点でサーバーの起動やアプリのインストールは必要ありません。</p>
+<p><strong>スマートフォン：</strong>画面表示には対応していますが、画面内キーボードでのゲーム入力は未対応です。</p>
+</footer>
 <dialog id="cardDlg" class="pixel-dialog">
   <div class="dlg-head"><strong>★ プレイヤー クリアカード</strong><button onclick="document.getElementById('cardDlg').close()">とじる</button></div>
   <div class="dlg-body">
@@ -1582,30 +1561,6 @@ $("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});i
       <button class="secondary-action" id="closeCardBtn">ホームへ戻る</button>
     </div>
     <p class="muted" style="text-align:center;margin-top:8px">※完全無料・ブラウザ内保存（localStorage）。個人情報ゼロのランダムIDで管理されます。</p>
-  </div>
-</dialog>
-
-<dialog id="friendDlg" class="pixel-dialog">
-  <div class="dlg-head"><strong>♟ フレンド対戦（1vs1）</strong><button onclick="document.getElementById('friendDlg').close()">とじる</button></div>
-  <div class="dlg-body">
-    <p class="muted" style="margin-top:0">同じブラウザの別タブ間ですぐにテストできる BroadcastChannel 通信に対応しています（ランダム対戦なし）。</p>
-    <div class="friend-grid">
-      <section class="setup-card">
-        <h3>部屋をつくる（ホスト）</h3>
-        <div class="code-display" id="hostRoomCode">------</div>
-        <button class="big-action" style="width:100%" id="createRoomBtn">ルームコード発行＆待機</button>
-      </section>
-      <section class="setup-card">
-        <h3>部屋に入る（ゲスト）</h3>
-        <label class="field"><span class="muted">6桁のルームコード</span><input id="joinRoomInput" maxlength="12" placeholder="例: 482910" style="text-align:center;font-size:20px;letter-spacing:4px"></label>
-        <button class="big-action" style="width:100%;margin-top:10px" id="joinRoomBtn">この部屋に参加</button>
-      </section>
-    </div>
-    <p id="friendStatus" class="clear-count-note">未接続</p>
-    <div class="setup-actions">
-      <button class="big-action hidden" id="friendStartBtn">フレンド対戦スタート！</button>
-      <button class="secondary-action" id="friendDisconnectBtn">切断して戻る</button>
-    </div>
   </div>
 </dialog>
 
@@ -1775,57 +1730,6 @@ $("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});i
     };
   }
 
-  // Friend 1vs1 Room UI
-  const homeFriendBtn = document.getElementById("homeFriend");
-  const friendDlg = document.getElementById("friendDlg");
-  const hostCodeEl = document.getElementById("hostRoomCode");
-  const friendStatusEl = document.getElementById("friendStatus");
-  const friendStartBtn = document.getElementById("friendStartBtn");
-
-  if(homeFriendBtn && friendDlg){
-    homeFriendBtn.onclick = ()=>friendDlg.showModal();
-  }
-  const createRoomBtn = document.getElementById("createRoomBtn");
-  if(createRoomBtn){
-    createRoomBtn.onclick = ()=>{
-      const code = String(Math.floor(100000 + Math.random()*900000));
-      hostCodeEl.textContent = code;
-      P2PBridge.connect(code);
-      friendStatusEl.textContent = `ルーム ${code} で待機中… 別タブから同じコードで参加できます`;
-      friendStartBtn.classList.remove("hidden");
-    };
-  }
-  const joinRoomBtn = document.getElementById("joinRoomBtn");
-  if(joinRoomBtn){
-    joinRoomBtn.onclick = ()=>{
-      const code = (document.getElementById("joinRoomInput").value || "").trim();
-      if(!code){ friendStatusEl.textContent = "ルームコードを入力してください"; return; }
-      P2PBridge.connect(code);
-      friendStatusEl.textContent = `ルーム ${code} に接続しました！`;
-      friendStartBtn.classList.remove("hidden");
-    };
-  }
-  if(friendStartBtn){
-    friendStartBtn.onclick = ()=>{
-      friendDlg.close();
-      enterBattle();
-    };
-  }
-  const friendDisconnectBtn = document.getElementById("friendDisconnectBtn");
-  if(friendDisconnectBtn){
-    friendDisconnectBtn.onclick = ()=>{
-      if(typeof canSwitchMode === "function" && !canSwitchMode()){
-        if(friendStatusEl) friendStatusEl.textContent = "対戦中は切り替えられません。終了またはホームへ戻ってから切断してください。";
-        return;
-      }
-      P2PBridge.disconnect();
-      if(friendStatusEl) friendStatusEl.textContent = "未接続（CPU戦に戻りました）";
-      if(friendStartBtn) friendStartBtn.classList.add("hidden");
-      if(hostCodeEl) hostCodeEl.textContent = "------";
-      friendDlg.close();
-      if(typeof openSetup === "function") openSetup();
-    };
-  }
 })();
 </script>
 </body>
