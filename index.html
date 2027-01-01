@@ -1326,12 +1326,12 @@ function updateTutorialUi(){
     stepEl.textContent=`TUTORIAL 2 / 4 — 攻撃を出そう（${tutorial.clearsInStep}/4問）`;
     msgEl.textContent="お題を4回連続で打つとゲージが満タンになり、相手におじゃまを発射できるよ！";
   }else if(tutorial.step===3){
-    stepEl.textContent="TUTORIAL 3 / 4 — おじゃま体験（ミス3回）";
-    msgEl.textContent="わざと3回ミスしてみよう！お題が消えておじゃまが1個降ってくるよ。おじゃまは最下段に来ると2秒間硬直してから消えるよ";
+    stepEl.textContent="TUTORIAL 3 / 4 — おじゃま（ミス3回）";
+    msgEl.textContent="Spaceでハードドロップしてみよう";
   }else if(tutorial.step===4){
     document.body.classList.remove("tutorial-solo");
     stepEl.textContent="TUTORIAL 4 / 4 — 実戦（CPU LV.1）";
-    msgEl.textContent="最後は LV.1 のCPUと実戦！Spaceでハードドロップも使えるよ。勝ってチュートリアル完了を目指そう！";
+    msgEl.textContent="最後は LV.1 のCPUと実戦！同じお題で3回ミスするとおじゃまが自分のところにふるよ！勝ってチュートリアル完了を目指そう！";
   }
 }
 
