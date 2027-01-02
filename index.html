@@ -924,15 +924,21 @@ function updateActiveGarbage(key,now=performance.now()){
   const s=game[key];if(!s||s.dead)return false;
   const current=active(s);
   if(!current||!current.garbage){s.garbageStunUntil=0;return false;}
-  // おじゃまが一番下＝次に処理する位置へ来た瞬間に2秒スタン開始。
   if(!s.garbageStunUntil){
     s.garbageStunUntil=now+2000;
-    if(key==="you")$("feedback").textContent="おじゃま！硬直中…";
+    if(key==="you")$("feedback").textContent="おじゃま！最下段で2秒間硬直中…";
     SFX.play("land");
   }else if(now>=s.garbageStunUntil){
     s.stack.shift();
     s.garbageStunUntil=0;
-    if(key==="you")$("feedback").textContent="おじゃま解除！";
+    if(key==="you"){
+      $("feedback").textContent="おじゃま解除！";
+      if(tutorial.active&&tutorial.step===3&&tutorial.garbageSpawned){
+        tutorial.step=4;cpuLevelNum=1;syncModeUi();
+        if(!game.cpu.fall)spawn(game.cpu);
+        updateTutorialUi();
+      }
+    }
     SFX.play("clear");
     if(s.stack.length>=15){endGame(key==="you"?"cpu":"you");return true;}
   }
@@ -982,21 +988,22 @@ function validPrefix(item,typed){
 }
 
 function missItem(side,item,who){
-  SFX.play("miss");side.miss++;item.missCount=(item.missCount||0)+1;side.ren=0;
-  if(who==="you")$("feedback").textContent="MISS! "+item.missCount+"/3";
+  SFX.play("miss");
+  side.miss++; // 累計ミス（結果・統計用）
+  item.missCount=(item.missCount||0)+1; // このお題のミス数（0〜3）
+  side.ren=0;
+  if(who==="you")$("feedback").textContent="このお題のMISS: "+item.missCount+"/3";
   $(who+"Panel").classList.add("hit");setTimeout(()=>$(who+"Panel").classList.remove("hit"),280);
   if(item.missCount>=3){
-    side.stack.shift();side.pending++;
+    side.stack.shift();
+    side.pending++;
     if(who==="you"){
-      $("feedback").textContent="3回ミス！おじゃま落下！";
+      $("feedback").textContent="3回ミス！おじゃま落下！最下段で2秒スタン後に消えます";
       if(tutorial.active&&tutorial.step===3){
         tutorial.step3Misses++;
-        if(tutorial.step3Misses>=1){
-          tutorial.step=4;cpuLevelNum=1;syncModeUi();
-          if(!game.cpu.fall)spawn(game.cpu);
-        }
-        updateTutorialUi();
+        tutorial.garbageSpawned=true;
       }
+      updateTutorialUi();
     }
   }
   render();
