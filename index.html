@@ -1350,19 +1350,25 @@ function startTutorial(){
   $("pauseBtn").classList.remove("hidden");
   updateTutorialUi();
   if(tick)clearInterval(tick);
-  tick=setInterval(()=>{
-    if(!game?.running||game.paused||!tutorial.active)return;
-    if(tutorial.step===4){
+  tick = setInterval(() => {
+    if (!game?.running || game.paused || !tutorial.active) return;
+    if (tutorial.step === 4) {
       loop();
-    }else{
-      const s=game.you;
-      if(s.fall){
-        const target=(14-s.stack.length)/14;
-        s.fall.y=Math.min(target*0.65,s.fall.y+0.008);
+    } else {
+      const s = game.you;
+      if (updateActiveGarbage("you")) {
+        render();
+        return;
+      }
+      if (s.fall) {
+        const target = (14 - s.stack.length) / 14;
+        const speed = s.fall.item.garbage ? 0.05 : 0.008;
+        s.fall.y = Math.min(target, s.fall.y + speed);
+        if (s.fall.y >= target) landFall("you");
       }
       render();
     }
-  },50);
+  }, 50);
 }
 function updateTutorialUi(){
   const stepEl=$("tutorialStep"),msgEl=$("tutorialMsg");
