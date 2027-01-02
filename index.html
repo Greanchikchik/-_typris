@@ -36,7 +36,6 @@
 <!-- Google Search Console -->
 <meta name="google-site-verification" content="MIOQKohjiX26ru_2YLPwD84V-E94dD-nJdwOpsgzkhA">
 
-<meta name="google-site-verification" content="MIOQKohjiX26ru_2YLPwD84V-E94dD-nJdwOpsgzkhA" />
 
 <!-- ここから元のCSS -->
 <style>
@@ -347,8 +346,11 @@ body.tutorial-solo .player.cpu{display:none}
 <section class="home-screen" id="homeScreen">
  <div class="home-sub">RYOKUKYOKU PRESENTS</div><div class="home-title">REN!<br>TYPERIS</div>
  <div class="home-stage"><div><img class="mascot" id="homeMascotImg" src="ryokukyoku_open.webp" onerror="this.onerror=null;this.dataset.fallbackOnly='1';this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20132%20132%27%3E%3Crect%20width%3D%27132%27%20height%3D%27132%27%20rx%3D%2712%27%20fill%3D%27%231d3d35%27%20stroke%3D%27%238cff8c%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2768%27%20r%3D%2738%27%20fill%3D%27%238cff8c%27/%3E%3Crect%20x%3D%2746%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Crect%20x%3D%2776%27%20y%3D%2754%27%20width%3D%2710%27%20height%3D%2714%27%20fill%3D%27%23181633%27/%3E%3Cpath%20d%3D%27M54%2078q12%2014%2024%200z%27%20fill%3D%27%23ff5268%27/%3E%3C/svg%3E'" alt="まるまる" title="タップで色変更" data-mascot-state="open"><div class="home-chara-tip" id="homeCharaLabel">タップで色変更</div></div><div class="home-menu">
+ <button class="menu-btn primary" id="homeCpu"><span>▶ CPU対戦</span><small>PLAY NOW</small></button>
+ <button class="menu-btn" id="homeFriend" disabled aria-disabled="true" title="現在開発中です"><span>♟ フレンド対戦（実装予定）</span><small>COMING SOON</small></button>
  <button class="menu-btn" id="homeTutorial"><span>▣ チュートリアル</span><small>PRACTICE</small></button>
- <button class="menu-btn" id="homeFeedback" type="button"><span>✉ お問い合わせ</span><small>お気軽にどうぞ</small></button></div></div>
+ <button class="menu-btn" id="homeFeedback" type="button"><span>✉ お問い合わせ</span><small>お気軽にどうぞ</small></button>
+ <button class="menu-btn" id="homeCard"><span>★ クリアカード</span><small>SAVE / VIEW</small></button></div></div>
  <button class="menu-btn primary" id="homeCpu"><span>▶ CPU対戦</span><small>PLAY NOW</small></button>
  <button class="menu-btn" id="homeFriend" disabled aria-disabled="true" title="現在開発中です"><span>♟ 対人対戦（実装予定）</span><small>COMING SOON</small></button>
  <button class="menu-btn" id="homeCard"><span>★ クリアカード</span><small>SAVE / VIEW</small></button>
@@ -1408,11 +1410,11 @@ document.addEventListener("keydown",e=>{
     if(game?.running){togglePause();return;}
     return;
   }
-  if(["p2pDlg","dictDlg","helpDlg","soundDlg","homeConfirmDlg"].some(id=>$(id)?.open))return;
+  if(["p2pDlg","dictDlg","helpDlg","soundDlg","homeConfirmDlg","feedbackDlg"].some(id=>$(id)?.open))return;
   // Home: Up/Down moves between available menu choices; Enter activates (Space does not open CPU setup).
   if(document.body.classList.contains("home-open")&&!$("setupDlg").open){
     if(e.code==="Space"||e.key===" "){e.preventDefault();return;}
-    const opts=[$("homeCpu"),$("homeCard"),$("homeTutorial"),$("homeSettings")];
+    const opts=[$("homeCpu"),$("homeFriend"),$("homeTutorial"),$("homeFeedback"),$("homeCard"),$("homeSettings")];
     if(e.key==="ArrowDown"||e.key==="ArrowUp"){
       e.preventDefault();let i=opts.indexOf(document.activeElement);
       i=i<0?(e.key==="ArrowDown"?0:opts.length-1):(i+(e.key==="ArrowDown"?1:opts.length-1))%opts.length;
@@ -1800,5 +1802,138 @@ if (fbBtn && fbDlg) {
 
 })();
 </script>
+
+<dialog id="feedbackDlg" class="pixel-dialog">
+  <div class="dlg-head">
+    <strong>✉ お問い合わせ・ご意見</strong>
+    <button type="button" id="closeFeedbackBtn">とじる</button>
+  </div>
+  <div class="dlg-body">
+    <form id="feedbackForm" novalidate>
+      <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+        <label>Website<input type="text" id="fbWebsite" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label for="fbCategory">種類</label>
+        <select id="fbCategory" style="background:#0e1725;border:2px solid #465a77;padding:6px;color:#fff;">
+          <option value="意見・要望">意見・要望</option>
+          <option value="不具合報告">不具合報告</option>
+          <option value="お題の追加">お題の追加</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fbText">内容（2〜500文字・ページは移動しません）</label>
+        <textarea id="fbText" rows="4" maxlength="500" required placeholder="気づいたことやバグ、追加してほしいお題など"></textarea>
+      </div>
+      <div class="setup-actions">
+        <button class="big-action" id="fbSubmitBtn" type="submit">送信する</button>
+      </div>
+      <p id="fbStatus" class="muted" style="text-align:center;margin-top:8px;"></p>
+    </form>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz08P-0-4q8i6Qln8mSfYMmbN4xTPmRRPa3LFxVnTa5m8HzPR5humL8Scz0jtAAOXJ1eA/exec';
+  const COOLDOWN_MS = 30 * 1000;
+  const LAST_KEY = "taiteto_fb_last_sent";
+  const LAST_HASH_KEY = "taiteto_fb_last_hash";
+
+  const openBtn = document.getElementById("homeFeedback");
+  const closeBtn = document.getElementById("closeFeedbackBtn");
+  const dlg = document.getElementById("feedbackDlg");
+  const form = document.getElementById("feedbackForm");
+  const submitBtn = document.getElementById("fbSubmitBtn");
+  const status = document.getElementById("fbStatus");
+
+  if (!openBtn || !dlg) return;
+
+  function simpleHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+  }
+
+  openBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (status) status.textContent = "";
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+  });
+
+  closeBtn?.addEventListener("click", () => {
+    if (typeof dlg.close === "function") dlg.close();
+    else dlg.removeAttribute("open");
+  });
+
+  dlg.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    dlg.close();
+  });
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const website = document.getElementById("fbWebsite")?.value || "";
+    if (website.trim() !== "") {
+      form.reset();
+      status.textContent = "送信しました！ありがとうございます。";
+      return;
+    }
+
+    const last = Number(localStorage.getItem(LAST_KEY) || 0);
+    const wait = Math.ceil((COOLDOWN_MS - (Date.now() - last)) / 1000);
+    if (wait > 0) {
+      status.textContent = `連続送信はできません。あと${wait}秒お待ちください。`;
+      return;
+    }
+
+    const msg = (document.getElementById("fbText")?.value || "").trim();
+    const category = document.getElementById("fbCategory")?.value || "意見・要望";
+    if (msg.length < 2) {
+      status.textContent = "2文字以上で入力してください。";
+      return;
+    }
+    if ((msg.match(/https?:\/\//gi) || []).length >= 2) {
+      status.textContent = "URLを複数含む投稿はできません。";
+      return;
+    }
+
+    const h = simpleHash(category + "|" + msg);
+    if (localStorage.getItem(LAST_HASH_KEY) === h) {
+      status.textContent = "同じ内容の連続送信はできません。";
+      return;
+    }
+
+    submitBtn.disabled = true;
+    status.textContent = "送信中…";
+    try {
+      await fetch(ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          category,
+          message: msg,
+          website: "",
+          meta: `${location.pathname} | ${navigator.userAgent.slice(0, 60)}`
+        })
+      });
+      localStorage.setItem(LAST_KEY, String(Date.now()));
+      localStorage.setItem(LAST_HASH_KEY, h);
+      form.reset();
+      status.textContent = "送信しました！ありがとうございます。";
+    } catch {
+      status.textContent = "送信に失敗しました。時間をおいてお試しください。";
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
