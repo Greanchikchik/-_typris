@@ -13,7 +13,7 @@
 
 <!-- アイコン -->
 <link rel="icon" type="image/png" sizes="512x512" href="typeris-icon.png">
-<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="favicon.ico" type="x-icon">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
 <!-- OGP -->
@@ -484,7 +484,7 @@ body.tutorial-solo .player.cpu{display:none}
     </div>
     <p id="resultHistory" class="muted"></p>
     <div class="setup-actions">
-      <button class="big-action" id="rematchBtn">もう一度対戦</button>
+      <button class="big-action" id="rematchBtn" data-mode="battle">もう一度対戦</button>
       <button class="secondary-action" id="resultHomeBtn">ホームへ戻る</button>
     </div>
   </div>
@@ -549,6 +549,7 @@ const $=id=>document.getElementById(id);
 
 function safeStorageGet(key){try{return localStorage.getItem(key);}catch{return null;}}
 function safeStorageSet(key,val){try{localStorage.setItem(key,val);return true;}catch{return false;}}
+function clamp01(v){return Math.max(0,Math.min(1,v));}
 
 const AudioEngine={
   ctx:null,master:null,busDry:null,busWet:null,noiseBuffer:null,
@@ -617,8 +618,6 @@ const AudioEngine={
       this.synth({freq:1567.98,dur:0.11,atk:0.003,type:"triangle",vol:0.05,delay:0.035,cutoff:6500});
     }else if(name==="milestone"){
       [880,1174.66,1567.98].forEach((f,i)=>this.synth({freq:f,dur:0.12,atk:0.003,type:"triangle",vol:0.065,delay:i*0.045,cutoff:6200}));
-    }else if(name==="cancel"){
-      this.synth({freq:740,endFreq:1480,dur:0.09,atk:0.003,type:"triangle",vol:0.075,cutoff:5200});
     }else if(name==="miss"){
       this.synth({freq:170,endFreq:68,dur:0.15,atk:0.003,type:"triangle",vol:0.085,cutoff:900});
     }else if(name==="attack"){
@@ -700,12 +699,17 @@ const VOL_STEPS=[1.0,0.6,0.3,0];let volIdx=0;
 
 function cpuSpec(lv){
   const c=Math.max(1,Math.min(100,Number(lv)||1));
-  if(c<=20)return{lv:c,cps:0.5+((c-1)/19)*2.5,miss:0.18-((c-1)/19)*0.08,tag:"EASY"};
-  if(c<=40)return{lv:c,cps:3+((c-21)/19)*2,miss:0.1-((c-21)/19)*0.05,tag:"NORMAL"};
-  if(c<=60)return{lv:c,cps:5+((c-41)/19)*2.5,miss:0.05-((c-41)/19)*0.025,tag:"HARD"};
-  if(c<=75)return{lv:c,cps:8+((c-61)/14)*3,miss:0.025-((c-61)/14)*0.013,tag:"VERY HARD"};
-  if(c<=90)return{lv:c,cps:11+((c-76)/14)*2,miss:0.012-((c-76)/14)*0.007,tag:"MASTER"};
-  return{lv:c,cps:13+((c-91)/9)*7,miss:0.005-((c-91)/9)*0.004,tag:"GOD"};
+  const t=(c-1)/99;
+  const over50=Math.max(0,(c-50)/50);
+  const cps=1.1+Math.pow(t,1.15)*14.0+Math.pow(over50,1.35)*13.5;
+  const miss=Math.max(0.0008,0.17*Math.pow(1-t,2.1));
+  const reactionMs=Math.round((400*Math.pow(1-t,1.4)+35)*(1-over50*0.85));
+  const jitter=Math.max(0.04,0.36-t*0.28-over50*0.06);
+  const drop=c>=25;
+  const dropCd=Math.round((3400*Math.pow(1-t,1.7)+280)*(1-over50*0.72));
+  const burst=c>=95?4:c>=76?3:c>=51?2:1;
+  const tag=c<=20?"EASY":c<=40?"NORMAL":c<=60?"HARD":c<=75?"VERY HARD":c<=90?"MASTER":"GOD";
+  return{lv:c,t,over50,cps,miss,reactionMs,jitter,drop,dropCd,burst,tag};
 }
 function kataToHira(s){return s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));}
 const MAP={"あ":["a"],"い":["i"],"う":["u"],"え":["e"],"お":["o"],"か":["ka"],"き":["ki"],"く":["ku"],"け":["ke"],"こ":["ko"],"さ":["sa"],"し":["shi","si"],"す":["su"],"せ":["se"],"そ":["so"],"た":["ta"],"ち":["chi","ti"],"つ":["tsu","tu"],"て":["te"],"と":["to"],"な":["na"],"に":["ni"],"ぬ":["nu"],"ね":["ne"],"の":["no"],"は":["ha"],"ひ":["hi"],"ふ":["fu","hu"],"へ":["he"],"ほ":["ho"],"ま":["ma"],"み":["mi"],"む":["mu"],"め":["me"],"も":["mo"],"や":["ya"],"ゆ":["yu"],"よ":["yo"],"ら":["ra"],"り":["ri"],"る":["ru"],"れ":["re"],"ろ":["ro"],"わ":["wa"],"を":["wo"],"ん":["nn","n"],"が":["ga"],"ぎ":["gi"],"ぐ":["gu"],"げ":["ge"],"ご":["go"],"ざ":["za"],"じ":["ji","zi"],"ず":["zu"],"ぜ":["ze"],"ぞ":["zo"],"だ":["da"],"ぢ":["di"],"づ":["du"],"で":["de"],"ど":["do"],"ば":["ba"],"び":["bi"],"ぶ":["bu"],"べ":["be"],"ぼ":["bo"],"ぱ":["pa"],"ぴ":["pi"],"ぷ":["pu"],"ぺ":["pe"],"ぽ":["po"],"ぁ":["xa","la"],"ぃ":["xi","li"],"ぅ":["xu","lu"],"ぇ":["xe","le"],"ぉ":["xo","lo"],"ゃ":["xya","lya"],"ゅ":["xyu","lyu"],"ょ":["xyo","lyo"],"ー":["-"]};
@@ -771,7 +775,7 @@ function setCue(text,cls){
   main.textContent=text;main.style.animation="none";scan.style.animation="none";
   requestAnimationFrame(()=>requestAnimationFrame(()=>{main.style.animation="";scan.style.animation="";}));
 }
-function newSide(course="normal"){return{course,stack:Array.from({length:5},()=>makeItem(course)),fall:null,ren:0,maxRen:0,score:0,miss:0,atk:0,pending:0,garbageStunUntil:0,queue:makeItem(course),dead:false};}
+function newSide(course="normal"){return{course,stack:Array.from({length:5},()=>makeItem(course)),fall:null,ren:0,maxRen:0,score:0,miss:0,atk:0,pending:0,garbageStunUntil:0,queue:makeItem(course),dead:false,_cpuItemKey:"",_cpuReactionLeft:0,_cpuNextStepMs:0};}
 function clearTensionAndDanger(){
   document.body.classList.remove("tension-warn","tension-danger","tension-critical");
   $("youPanel").classList.remove("danger","hit","ren-burst","ime-warn");
@@ -865,6 +869,14 @@ function hardDrop(key="you"){
   s.fall.y=(14-s.stack.length)/14;
   if(key==="you")s.score+=5;
   SFX.play("harddrop");
+  if(key==="you"&&tutorial.active&&tutorial.step===3){
+    tutorial.dropsInStep++;
+    if(tutorial.dropsInStep>=1){
+      game.you.pending=Math.max(game.you.pending,1);
+      tutorial.sawGarbage=true;
+      advanceTutorialStep(4);
+    }
+  }
   if(!landFall(key))render();
 }
 function loop(){
@@ -876,6 +888,7 @@ function loop(){
   const nextMs=Math.max(700,4000-Math.floor(warmElapsed/8000)*250);
   if(nextMs!==game.fallMs){game.fallMs=nextMs;BgTetris.setFallMs(nextMs);AudioEngine.setBgmSpeed(nextMs);SFX.play("speedup");}
   for(const key of ["you","cpu"]){
+    if(key==="cpu"&&tutorial.active&&tutorial.step<5)continue;
     updateActiveGarbage(key);
     const s=game[key];if(s.dead||!s.fall)continue;
     const target=(14-s.stack.length)/14;
@@ -890,7 +903,13 @@ function missItem(side,item,who){
   SFX.play("miss");side.miss++;item.missCount=(item.missCount||0)+1;side.ren=0;
   if(who==="you")$("feedback").textContent=`MISS ${item.missCount}/3`;
   $(who+"Panel").classList.add("hit");setTimeout(()=>$(who+"Panel").classList.remove("hit"),280);
-  if(item.missCount>=3){side.stack.shift();if(!(who==="you"&&tutorial.active&&tutorial.step<3))side.pending++;}
+  if(item.missCount>=3){
+    side.stack.shift();
+    if(!(who==="you"&&tutorial.active&&tutorial.step<4)){
+      side.pending++;
+      if(who==="you"&&tutorial.active)tutorial.sawGarbage=true;
+    }
+  }
   render();
 }
 function keyInput(k,isComposing=false){
@@ -915,16 +934,6 @@ function clearItem(s,who){
     const el=$("renMilestone");if(el){el.textContent=s.ren+" REN!";el.classList.remove("show");void el.offsetWidth;el.classList.add("show");}
     SFX.play("milestone");
   }
-  if(tutorial.active&&who==="you"){
-    tutorial.clearsInStep++;
-    if(tutorial.step===1&&tutorial.clearsInStep>=1){
-      tutorial.step=2;tutorial.clearsInStep=0;updateTutorialUi();
-    }else if(tutorial.step===2&&tutorial.clearsInStep>=2){
-      tutorial.active=false;updateTutorialUi();
-      endGame("you");
-      return;
-    }
-  }
   const every=courseInfo(s.course,s.stack.length>=10).attackEvery;
   if(s.atk>=every){
     s.atk=0;
@@ -932,18 +941,98 @@ function clearItem(s,who){
     const cancel=Math.min(s.pending,n);s.pending-=cancel;const rem=n-cancel;
     if(rem>0){const target=who==="you"?"cpu":"you";game[target].pending+=rem;SFX.play("attack");}
   }
-}
+  if(tutorial.active&&who==="you"){
+    tutorial.clearsInStep++;
+    if(tutorial.step===1&&tutorial.clearsInStep>=1){
+      advanceTutorialStep(2);
+    }else if(tutorial.step===2&&tutorial.clearsInStep>=3){
+      advanceTutorialStep(3);
+    }else if(tutorial.step===4&&(tutorial.sawGarbage||tutorial.clearsInStep>=1)){
+      tutorial.sawGarbage=false;
+      advanceTutorialStep(5);
+      document.body.classList.remove("tutorial-solo");
+      if(!game.cpu.fall)spawn(game.cpu);
+      game.cpu.dead=false;
+      game.cpuTimer=0;
+      game.cpuDropCd=0;
+      SFX.play("start");
+    }
+    updateTutorialUi();
+  }
 }
 function cpuAct(dt){
-  const s=game.cpu;if(!s.stack.length)return;
+  const s=game.cpu;if(!s||s.dead||!s.stack.length)return;
+  if(tutorial.active&&tutorial.step<5)return;
+
   const spec=cpuSpec(cpuLevelNum);
-  const item=s.stack[0];if(!item||item.garbage||performance.now()<(s.garbageStunUntil||0))return;
+  const item=s.stack[0];
+
+  const itemKey=item?`${item.word}|${item.garbage?"G":"W"}|${s.stack.length}`:"";
+  if(itemKey!==s._cpuItemKey){
+    s._cpuItemKey=itemKey;
+    s._cpuReactionLeft=spec.reactionMs;
+    s._cpuNextStepMs=0;
+  }
+  if(s._cpuReactionLeft>0){
+    s._cpuReactionLeft=Math.max(0,s._cpuReactionLeft-dt);
+    return;
+  }
+
+  const youStack=game.you.stack.length;
+  const youPending=game.you.pending;
+  const youWeak=youStack>=8||youPending>=2||(youStack>=6&&game.you.ren<=1);
+  const youCritical=youStack>=11||youPending>=4;
+  const cpuDanger=s.stack.length>=9||s.pending>=2;
+
+  game.cpuDropCd=Math.max(0,(game.cpuDropCd||0)-dt);
+  if(spec.drop&&s.fall&&game.cpuDropCd<=0){
+    let shouldDrop=false,cdScale=1.0;
+    if(cpuLevelNum>50&&(youWeak||youCritical)){
+      const ruthlessness=0.45+spec.over50*0.52+(youCritical?0.25:0);
+      shouldDrop=Math.random()<clamp01(ruthlessness);
+      cdScale=youCritical?0.28:0.45;
+    }else{
+      const attackChance=clamp01((cpuLevelNum-40)/60)*(youWeak?0.35:0.08);
+      const defenseChance=clamp01((cpuLevelNum-25)/55)*(cpuDanger?0.35:0.05);
+      shouldDrop=Math.random()<(attackChance+defenseChance);
+    }
+    if(shouldDrop){
+      hardDrop("cpu");
+      const baseCd=cpuLevelNum===100&&youWeak?140:spec.dropCd*cdScale;
+      game.cpuDropCd=Math.max(120,baseCd*(0.75+Math.random()*0.5));
+    }else{
+      game.cpuDropCd=cpuLevelNum>50&&youWeak?180:450;
+    }
+  }
+
+  if(!item||item.garbage||performance.now()<(s.garbageStunUntil||0))return;
+
+  if(!s._cpuNextStepMs){
+    const rushMult=cpuLevelNum>50&&youWeak?(1+spec.over50*0.35):1;
+    const baseMs=1000/(spec.cps*rushMult);
+    const factor=1+(Math.random()*2-1)*spec.jitter;
+    s._cpuNextStepMs=Math.max(22,baseMs*factor);
+  }
   game.cpuTimer+=dt;
-  if(game.cpuTimer<1000/spec.cps)return;
+  if(game.cpuTimer<s._cpuNextStepMs)return;
   game.cpuTimer=0;
-  if(Math.random()<spec.miss){missItem(s,item,"cpu");return;}
+  s._cpuNextStepMs=0;
+
+  const renBoost=Math.min(0.18,s.ren*0.005);
+  const pendingGuard=s.pending>0?0.65:1.0;
+  const fatigue=s.stack.length>=11?1.2:1.0;
+  const effectiveMiss=Math.max(0.0008,spec.miss*pendingGuard*fatigue*(1-renBoost*0.5));
+  if(Math.random()<effectiveMiss){
+    missItem(s,item,"cpu");
+    s._cpuReactionLeft=cpuLevelNum>=90?20:Math.round(spec.reactionMs*0.45);
+    return;
+  }
+
   const targetRoma=item.romas[0]||"a";
-  item.typed=targetRoma.slice(0,Math.min(targetRoma.length,(item.typed||"").length+1));
+  const currentLen=(item.typed||"").length;
+  const remaining=Math.max(1,targetRoma.length-currentLen);
+  const desiredBurst=cpuLevelNum>50&&youWeak?spec.burst+1:spec.burst;
+  item.typed=targetRoma.slice(0,currentLen+Math.min(remaining,desiredBurst));
   if(item.typed.length>=targetRoma.length)clearItem(s,"cpu");
 }
 function loadStats(){
@@ -971,7 +1060,10 @@ function endGame(winner){
   game.running=false;game.you.dead=winner!=="you";game.cpu.dead=winner!=="cpu";
   if(tick){clearInterval(tick);tick=null;}
   if(wasTutorial){tutorial.active=false;updateTutorialUi();}
-  $("resultVerdict").textContent=wasTutorial?(winner==="you"?"練習クリア":"練習失敗"):(winner==="you"?"YOU WIN":"YOU LOSE");
+  const rematchBtn=$("rematchBtn");
+  rematchBtn.dataset.mode=wasTutorial?"tutorial":"battle";
+  rematchBtn.textContent=wasTutorial?"もう一度チュートリアル":"もう一度対戦";
+  $("resultVerdict").textContent=wasTutorial?(winner==="you"?"練習クリア！":"練習失敗！"):(winner==="you"?"YOU WIN":"YOU LOSE");
   $("resultScore").textContent=game.you.score;$("resultRen").textContent=game.you.maxRen;$("resultMiss").textContent=game.you.miss;
   const st=loadStats();
   $("resultHistory").textContent=wasTutorial?"チュートリアルは記録されません":`通算 ${st.played}戦 ／ 最高 ${st.cpuBestRen} REN ／ このLV突破 ${st.levelClears[String(cpuLevelNum)]||0}回`;
@@ -1032,21 +1124,41 @@ function renderSide(key){
 }
 function render(){if(!game)return;renderSide("you");renderSide("cpu");}
 
-const tutorial={active:false,step:0,clearsInStep:0};
+const tutorial={active:false,step:0,clearsInStep:0,dropsInStep:0,sawGarbage:false};
+function advanceTutorialStep(nextStep){
+  tutorial.step=nextStep;tutorial.clearsInStep=0;tutorial.dropsInStep=0;
+  updateTutorialUi();
+}
 function startTutorial(){
-  tutorial.active=true;tutorial.step=1;tutorial.clearsInStep=0;
+  tutorial.active=true;tutorial.step=1;tutorial.clearsInStep=0;tutorial.dropsInStep=0;tutorial.sawGarbage=false;
   document.body.classList.remove("home-open");document.body.classList.add("tutorial-solo");
   $("homeScreen").classList.add("hidden");$("battleMain").classList.remove("hidden");$("tutorialBox").classList.remove("hidden");
   resetGame();game.running=true;game.paused=false;game.start=Date.now();
   spawn(game.you);$("pauseBtn").classList.remove("hidden");updateTutorialUi();
-  tick=setInterval(()=>{if(!game?.running||game.paused)return;const s=game.you;if(updateActiveGarbage("you")){render();return;}if(s.fall){s.fall.y=Math.min((14-s.stack.length)/14,s.fall.y+0.008);if(s.fall.y>=(14-s.stack.length)/14)landFall("you");}render();},50);
+  tick=setInterval(()=>{
+    if(!game?.running||game.paused)return;
+    const s=game.you;
+    if(updateActiveGarbage("you")){render();return;}
+    if(s.fall){
+      const rate=tutorial.step>=5?0.014:0.008;
+      s.fall.y=Math.min((14-s.stack.length)/14,s.fall.y+rate);
+      if(s.fall.y>=(14-s.stack.length)/14)landFall("you");
+    }
+    if(tutorial.step>=5)cpuAct(50);
+    render();
+  },50);
 }
 function updateTutorialUi(){
   if(!tutorial.active){$("tutorialBox").classList.add("hidden");document.body.classList.remove("tutorial-solo");return;}
-  $("tutorialStep").textContent=`チュートリアル STEP ${tutorial.step}`;
-  $("tutorialMsg").textContent=tutorial.step===1
-    ?"画面のお題を1つ打ち切ってみよう。"
-    :"あと2回お題を打ち切ると練習クリア！（3回ミスでおじゃまが降ってきます）";
+  const msgs={
+    1:"画面のお題を1つ打ち切ってみよう。",
+    2:`お題を3回打ち切って攻撃を送ろう（${tutorial.clearsInStep}/3）。`,
+    3:"Spaceキーでハードドロップを1回試してみよう！落下を早めてスコアも入るよ。",
+    4:"おじゃまの仕組みを確認！3回ミスで発生・硬直するよ。お題を1回クリアしてSTEP5へ進もう。",
+    5:"最後はCPUと実戦！おじゃまを相殺しながら先に相手を追い詰めよう。"
+  };
+  $("tutorialStep").textContent=`チュートリアル STEP ${tutorial.step} / 5`;
+  $("tutorialMsg").textContent=msgs[tutorial.step]||"";
 }
 function openSetup(){
   if(game?.running)return;
@@ -1188,7 +1300,11 @@ $("setupDrumWrap").addEventListener("wheel",e=>{e.preventDefault();setCpuLevel(c
 $("pauseBtn").onclick=togglePause;
 $("resumeBtn").onclick=resumeGame;
 $("quitBtn").onclick=()=>{$("pauseDlg").close();$("homeConfirmDlg").showModal();};
-$("rematchBtn").onclick=()=>{$("resultDlg").close();resetGame();beginCountdown();};
+$("rematchBtn").onclick=()=>{
+  $("resultDlg").close();
+  if($("rematchBtn").dataset.mode==="tutorial"){startTutorial();return;}
+  resetGame();beginCountdown();
+};
 $("resultHomeBtn").onclick=goHome;
 $("confirmHomeBtn").onclick=()=>{$("homeConfirmDlg").close();if(tick){clearInterval(tick);tick=null;}game.running=false;goHome();};
 $("cancelHomeBtn").onclick=()=>{$("homeConfirmDlg").close();if(game?.running){game.paused=true;$("pauseDlg").showModal();}};
