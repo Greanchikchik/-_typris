@@ -1265,9 +1265,14 @@ function renderSide(key){
     if(i<mc)cls+=mc>=2?" warn":" hit";
     pipsHtml+=`<span class="${cls}"></span>`;
   }
-  $(key+"Miss").innerHTML=`${s.miss}<span class="miss-pips" title="現在のお題のミス: ${mc}/3">${pipsHtml}</span>`;
-  $(key+"Panel").classList.toggle("miss-lockout",false);
-  $(key+"Panel").classList.toggle("danger",s.stack.length>=10);
+  const mc = cur ? Math.min(3, cur.missCount || 0) : 0;
+  let pipsHtml = "";
+  for (let i = 0; i < 3; i++) {
+    let cls = "miss-pip";
+    if (i < mc) cls += mc >= 2 ? " warn" : " hit";
+    pipsHtml += `<span class="${cls}"></span>`;
+  }
+  $(key + "Miss").innerHTML = `${mc}/3<span class="miss-pips" title="このお題のミス: ${mc}/3">${pipsHtml}</span>`;
 }
 function render(){if(!game)return;renderSide("you");renderSide("cpu");}
 
