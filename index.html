@@ -418,7 +418,12 @@ body.tutorial-solo .player.cpu{display:none}
         <h3>CPU LEVEL</h3>
         <div class="drum-wrap" id="setupDrumWrap"><div class="drum-selector"></div><div class="drum-list" id="setupDrumList"></div></div>
         <div class="drum-actions" style="margin-top:8px">
-          <button data-setup-lv="1">LV.1</button><button data-setup-lv="25">25</button><button data-setup-lv="50">50</button><button data-setup-lv="75">75</button><button data-setup-lv="100">100</button>
+          <button data-setup-lv="1">LV.1</button>
+          <button data-setup-lv="25">25</button>
+          <button data-setup-lv="50">50</button>
+          <button data-setup-lv="75">75</button>
+          <button data-setup-lv="100">100</button>
+          <button data-setup-lv="101">MAX</button>
         </div>
         <p class="muted" id="setupLevelLabel" style="text-align:center">LV.25 NORMAL</p>
       </section>
@@ -694,22 +699,28 @@ const BgTetris=(function(){
 
 const DEFAULT=[["お祭り","おまつり"],["音楽","おんがく"],["学校","がっこう"],["友達","ともだち"],["電車","でんしゃ"],["図書館","としょかん"],["自転車","じてんしゃ"],["練習","れんしゅう"],["挑戦","ちょうせん"],["東京","とうきょう"],["桜","さくら"],["青空","あおぞら"],["時計","とけい"],["旅行","りょこう"],["世界","せかい"],["宇宙","うちゅう"],["勝利","しょうり"],["集中","しゅうちゅう"],["希望","きぼう"],["未来","みらい"],["抹茶","まっちゃ"],["喫茶店","きっさてん"],["新幹線","しんかんせん"]].map(([word,reading])=>({word,reading,extra:[]}));
 
+const CPU_MAX_LV=101;
 let dictionary=DEFAULT.slice(),game=null,tick=null,countdownRaf=null,countingDown=false,hitFreezeUntil=0,pauseStartedAt=0,resultTimer=null,gameGeneration=0,cpuLevelNum=25;
 const VOL_STEPS=[1.0,0.6,0.3,0];let volIdx=0;
 
+function formatLvLabel(lv){return Number(lv)>=CPU_MAX_LV?"MAX":`LV.${lv}`;}
 function cpuSpec(lv){
+  if(Number(lv)>=CPU_MAX_LV){
+    return{lv:CPU_MAX_LV,t:1.2,over50:1.35,isMax:true,cps:38,miss:0.0002,reactionMs:0,jitter:0.02,drop:true,dropCd:110,burst:8,stunScale:0.35,tag:"MAX"};
+  }
   const c=Math.max(1,Math.min(100,Number(lv)||1));
   const t=(c-1)/99;
   const over50=Math.max(0,(c-50)/50);
-  const cps=1.1+Math.pow(t,1.15)*14.0+Math.pow(over50,1.35)*13.5;
+  const cps=1.1+Math.pow(t,1.15)*14.0+Math.pow(over50,1.35)*14.5;
   const miss=Math.max(0.0008,0.17*Math.pow(1-t,2.1));
   const reactionMs=Math.round((400*Math.pow(1-t,1.4)+35)*(1-over50*0.85));
   const jitter=Math.max(0.04,0.36-t*0.28-over50*0.06);
   const drop=c>=25;
   const dropCd=Math.round((3400*Math.pow(1-t,1.7)+280)*(1-over50*0.72));
-  const burst=c>=95?4:c>=76?3:c>=51?2:1;
+  const burst=c>=95?5:c>=76?3:c>=51?2:1;
+  const stunScale=c>=85?0.65:1.0;
   const tag=c<=20?"EASY":c<=40?"NORMAL":c<=60?"HARD":c<=75?"VERY HARD":c<=90?"MASTER":"GOD";
-  return{lv:c,t,over50,cps,miss,reactionMs,jitter,drop,dropCd,burst,tag};
+  return{lv:c,t,over50,isMax:false,cps,miss,reactionMs,jitter,drop,dropCd,burst,stunScale,tag};
 }
 function kataToHira(s){return s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));}
 const MAP={"あ":["a"],"い":["i"],"う":["u"],"え":["e"],"お":["o"],"か":["ka"],"き":["ki"],"く":["ku"],"け":["ke"],"こ":["ko"],"さ":["sa"],"し":["shi","si"],"す":["su"],"せ":["se"],"そ":["so"],"た":["ta"],"ち":["chi","ti"],"つ":["tsu","tu"],"て":["te"],"と":["to"],"な":["na"],"に":["ni"],"ぬ":["nu"],"ね":["ne"],"の":["no"],"は":["ha"],"ひ":["hi"],"ふ":["fu","hu"],"へ":["he"],"ほ":["ho"],"ま":["ma"],"み":["mi"],"む":["mu"],"め":["me"],"も":["mo"],"や":["ya"],"ゆ":["yu"],"よ":["yo"],"ら":["ra"],"り":["ri"],"る":["ru"],"れ":["re"],"ろ":["ro"],"わ":["wa"],"を":["wo"],"ん":["nn","n"],"が":["ga"],"ぎ":["gi"],"ぐ":["gu"],"げ":["ge"],"ご":["go"],"ざ":["za"],"じ":["ji","zi"],"ず":["zu"],"ぜ":["ze"],"ぞ":["zo"],"だ":["da"],"ぢ":["di"],"づ":["du"],"で":["de"],"ど":["do"],"ば":["ba"],"び":["bi"],"ぶ":["bu"],"べ":["be"],"ぼ":["bo"],"ぱ":["pa"],"ぴ":["pi"],"ぷ":["pu"],"ぺ":["pe"],"ぽ":["po"],"ぁ":["xa","la"],"ぃ":["xi","li"],"ぅ":["xu","lu"],"ぇ":["xe","le"],"ぉ":["xo","lo"],"ゃ":["xya","lya"],"ゅ":["xyu","lyu"],"ょ":["xyo","lyo"],"ー":["-"]};
@@ -752,19 +763,20 @@ function makeItem(course="normal"){
 function buildDrum(){
   const list=$("drumList");if(!list)return;
   list.innerHTML="";
-  for(let lv=1;lv<=100;lv++){
+  for(let lv=1;lv<=CPU_MAX_LV;lv++){
+    const spec=cpuSpec(lv);
     const row=document.createElement("div");
     row.className="drum-item"+(lv>=61?" back-tier":"");
     row.dataset.lv=String(lv);
-    row.innerHTML=`<span>LV.${lv}</span><small>${cpuSpec(lv).tag}</small>`;
+    row.innerHTML=`<span>${formatLvLabel(lv)}</span><small>${spec.tag}</small>`;
     row.onclick=e=>{e.stopPropagation();setCpuLevel(lv,true);};
     list.append(row);
   }
 }
 function setCpuLevel(lv,playSound=false){
-  cpuLevelNum=Math.max(1,Math.min(100,Number(lv)||1));
+  cpuLevelNum=Math.max(1,Math.min(CPU_MAX_LV,Number(lv)||1));
   const spec=cpuSpec(cpuLevelNum);
-  $("cpuBadge").textContent=`LV.${spec.lv} ${spec.tag}`;
+  $("cpuBadge").textContent=`${formatLvLabel(spec.lv)} ${spec.tag}`;
   if(playSound)SFX.play("slotStop");
 }
 function setCue(text,cls){
@@ -859,8 +871,16 @@ function landFall(key){
 function updateActiveGarbage(key,now=performance.now()){
   const s=game[key];if(!s||s.dead)return false;
   const cur=s.stack[0];if(!cur||!cur.garbage){s.garbageStunUntil=0;return false;}
-  if(!s.garbageStunUntil){s.garbageStunUntil=now+2000;if(key==="you")$("feedback").textContent="おじゃま硬直中…";}
-  else if(now>=s.garbageStunUntil){s.stack.shift();s.garbageStunUntil=0;if(key==="you")$("feedback").textContent="おじゃま解除！";SFX.play("clear");}
+  const baseStun=Math.max(350,(game?.fallMs||4000)/2);
+  const stunMs=key==="cpu"?Math.max(160,baseStun*cpuSpec(cpuLevelNum).stunScale):baseStun;
+  if(!s.garbageStunUntil){
+    s.garbageStunUntil=now+stunMs;
+    if(key==="you")$("feedback").textContent="おじゃま硬直中…";
+  }else if(now>=s.garbageStunUntil){
+    s.stack.shift();s.garbageStunUntil=0;
+    if(key==="you")$("feedback").textContent="おじゃま解除！";
+    SFX.play("clear");
+  }
   return true;
 }
 function hardDrop(key="you"){
@@ -892,7 +912,8 @@ function loop(){
     updateActiveGarbage(key);
     const s=game[key];if(s.dead||!s.fall)continue;
     const target=(14-s.stack.length)/14;
-    s.fall.y=Math.min(target,s.fall.y+(s.fall.item.garbage?dt/1000:dt/game.fallMs));
+    const fallDenom=s.fall.item.garbage?Math.max(250,game.fallMs/2):game.fallMs;
+    s.fall.y=Math.min(target,s.fall.y+dt/fallDenom);
     if(s.fall.y>=target&&landFall(key))return;
   }
   cpuAct(dt);
@@ -951,10 +972,12 @@ function clearItem(s,who){
       tutorial.sawGarbage=false;
       advanceTutorialStep(5);
       document.body.classList.remove("tutorial-solo");
-      if(!game.cpu.fall)spawn(game.cpu);
+      if(!game.cpu.stack.length)game.cpu.stack=Array.from({length:4},()=>makeItem(game.cpu.course));
+      game.cpu.garbageStunUntil=0;
       game.cpu.dead=false;
       game.cpuTimer=0;
       game.cpuDropCd=0;
+      spawn(game.cpu);
       SFX.play("start");
     }
     updateTutorialUi();
@@ -987,10 +1010,13 @@ function cpuAct(dt){
   game.cpuDropCd=Math.max(0,(game.cpuDropCd||0)-dt);
   if(spec.drop&&s.fall&&game.cpuDropCd<=0){
     let shouldDrop=false,cdScale=1.0;
-    if(cpuLevelNum>50&&(youWeak||youCritical)){
-      const ruthlessness=0.45+spec.over50*0.52+(youCritical?0.25:0);
+    if(spec.isMax){
+      shouldDrop=true;
+      cdScale=youWeak?0.25:0.6;
+    }else if(cpuLevelNum>50&&(youWeak||youCritical)){
+      const ruthlessness=0.52+spec.over50*0.48+(youCritical?0.25:0);
       shouldDrop=Math.random()<clamp01(ruthlessness);
-      cdScale=youCritical?0.28:0.45;
+      cdScale=youCritical?0.25:0.42;
     }else{
       const attackChance=clamp01((cpuLevelNum-40)/60)*(youWeak?0.35:0.08);
       const defenseChance=clamp01((cpuLevelNum-25)/55)*(cpuDanger?0.35:0.05);
@@ -998,40 +1024,40 @@ function cpuAct(dt){
     }
     if(shouldDrop){
       hardDrop("cpu");
-      const baseCd=cpuLevelNum===100&&youWeak?140:spec.dropCd*cdScale;
-      game.cpuDropCd=Math.max(120,baseCd*(0.75+Math.random()*0.5));
+      const baseCd=spec.isMax?110:(cpuLevelNum===100&&youWeak?130:spec.dropCd*cdScale);
+      game.cpuDropCd=Math.max(90,baseCd*(0.75+Math.random()*0.5));
     }else{
-      game.cpuDropCd=cpuLevelNum>50&&youWeak?180:450;
+      game.cpuDropCd=cpuLevelNum>50&&youWeak?160:450;
     }
   }
 
   if(!item||item.garbage||performance.now()<(s.garbageStunUntil||0))return;
 
   if(!s._cpuNextStepMs){
-    const rushMult=cpuLevelNum>50&&youWeak?(1+spec.over50*0.35):1;
-    const baseMs=1000/(spec.cps*rushMult);
+    const counterBoost=(game.you.ren>=8||youCritical||s.pending>0)&&cpuLevelNum>50?(1.25+spec.over50*0.45):1;
+    const rushMult=cpuLevelNum>50&&youWeak?(1+spec.over50*0.4):1;
+    const baseMs=1000/(spec.cps*rushMult*counterBoost);
     const factor=1+(Math.random()*2-1)*spec.jitter;
-    s._cpuNextStepMs=Math.max(22,baseMs*factor);
+    s._cpuNextStepMs=Math.max(16,baseMs*factor);
   }
   game.cpuTimer+=dt;
   if(game.cpuTimer<s._cpuNextStepMs)return;
   game.cpuTimer=0;
   s._cpuNextStepMs=0;
 
-  const renBoost=Math.min(0.18,s.ren*0.005);
-  const pendingGuard=s.pending>0?0.65:1.0;
-  const fatigue=s.stack.length>=11?1.2:1.0;
-  const effectiveMiss=Math.max(0.0008,spec.miss*pendingGuard*fatigue*(1-renBoost*0.5));
+  const pendingGuard=s.pending>0?0.45:1.0;
+  const fatigue=spec.isMax?1.0:(s.stack.length>=11?1.15:1.0);
+  const effectiveMiss=Math.max(0.0002,spec.miss*pendingGuard*fatigue);
   if(Math.random()<effectiveMiss){
     missItem(s,item,"cpu");
-    s._cpuReactionLeft=cpuLevelNum>=90?20:Math.round(spec.reactionMs*0.45);
+    s._cpuReactionLeft=spec.isMax?0:(cpuLevelNum>=90?15:Math.round(spec.reactionMs*0.45));
     return;
   }
 
   const targetRoma=item.romas[0]||"a";
   const currentLen=(item.typed||"").length;
   const remaining=Math.max(1,targetRoma.length-currentLen);
-  const desiredBurst=cpuLevelNum>50&&youWeak?spec.burst+1:spec.burst;
+  const desiredBurst=spec.isMax?remaining:(cpuLevelNum>50&&youWeak?spec.burst+2:spec.burst);
   item.typed=targetRoma.slice(0,currentLen+Math.min(remaining,desiredBurst));
   if(item.typed.length>=targetRoma.length)clearItem(s,"cpu");
 }
@@ -1144,7 +1170,17 @@ function startTutorial(){
       s.fall.y=Math.min((14-s.stack.length)/14,s.fall.y+rate);
       if(s.fall.y>=(14-s.stack.length)/14)landFall("you");
     }
-    if(tutorial.step>=5)cpuAct(50);
+    if(tutorial.step>=5){
+      updateActiveGarbage("cpu");
+      const cs=game.cpu;
+      if(cs&&!cs.dead&&cs.fall){
+        const cTarget=(14-cs.stack.length)/14;
+        const cDenom=cs.fall.item.garbage?Math.max(250,game.fallMs/2):game.fallMs;
+        cs.fall.y=Math.min(cTarget,cs.fall.y+50/cDenom);
+        if(cs.fall.y>=cTarget)landFall("cpu");
+      }
+      cpuAct(50);
+    }
     render();
   },50);
 }
@@ -1169,7 +1205,7 @@ function openSetup(){
 function updateSetupLabels(){
   const ci=$("setupCourse").value;
   $("courseDescription").textContent=ci==="middle"?"約6～8文字のお題が出題されます。":ci==="hard"?"約9～12文字のお題が出題されます。":"約1～5文字のお題が出題されます。";
-  $("setupLevelLabel").textContent=`LV.${cpuLevelNum} ${cpuSpec(cpuLevelNum).tag}`;
+  $("setupLevelLabel").textContent=`${formatLvLabel(cpuLevelNum)} ${cpuSpec(cpuLevelNum).tag}`;
   $("setupCourseLabel").textContent=$("setupCourse").selectedOptions[0].text.split("（")[0];
   const list=$("setupDrumList");
   if(list){
@@ -1229,26 +1265,48 @@ function drawClearCard(){
   let pid=safeStorageGet("typeris_player_id_v1");
   if(!pid){pid="TYP-"+Math.random().toString(36).slice(2,6).toUpperCase();safeStorageSet("typeris_player_id_v1",pid);}
   const d=loadStats(),lc=d.levelClears||{},maxLv=d.maxClearLv||0;
-  $("cardIdLine").textContent=`ID: ${pid} ／ 通算 ${d.played}戦 ／ 最高 ${d.cpuBestRen} REN`;
+  const isMaxCleared=maxLv>=CPU_MAX_LV||(lc[String(CPU_MAX_LV)]||0)>0;
+  $("cardIdLine").textContent=`ID: ${pid} ／ 通算 ${d.played}戦 ／ 最高 ${d.cpuBestRen} REN${isMaxCleared?" ／ ★ MAX制覇！":""}`;
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle=maxLv>=91?"#241908":"#15132b";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.strokeStyle=maxLv>=91?"#ffe45c":"#8c7ed0";ctx.lineWidth=8;
-  ctx.strokeRect(12,12,canvas.width-24,canvas.height-24);
-  ctx.fillStyle="#ffe45c";ctx.font="bold 28px 'Courier New', monospace";
-  ctx.fillText("TAITETO CLEAR CARD",40,68,520);
-  ctx.fillStyle="#c5c0df";ctx.font="bold 14px 'Courier New', monospace";
-  ctx.fillText(`MAX CLEAR: LV.${maxLv||"-"}   BEST REN: ${d.cpuBestRen}   PLAY: ${d.played}`,40,104,520);
+
+  if(isMaxCleared){
+    const grad=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+    grad.addColorStop(0,"#5c4308");
+    grad.addColorStop(0.5,"#9b7414");
+    grad.addColorStop(1,"#3b2904");
+    ctx.fillStyle=grad;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle="#fff3a1";ctx.lineWidth=8;
+    ctx.strokeRect(12,12,canvas.width-24,canvas.height-24);
+    ctx.strokeStyle="#ffe45c";ctx.lineWidth=2;
+    ctx.strokeRect(20,20,canvas.width-40,canvas.height-40);
+  }else{
+    ctx.fillStyle=maxLv>=91?"#241908":"#15132b";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle=maxLv>=91?"#ffe45c":"#8c7ed0";ctx.lineWidth=8;
+    ctx.strokeRect(12,12,canvas.width-24,canvas.height-24);
+  }
+
+  ctx.fillStyle=isMaxCleared?"#fffbe0":"#ffe45c";
+  ctx.font="bold 28px 'Courier New', monospace";
+  ctx.fillText(isMaxCleared?"TAITETO GOLD CLEAR CARD":"TAITETO CLEAR CARD",40,68,520);
+  ctx.fillStyle=isMaxCleared?"#ffe885":"#c5c0df";
+  ctx.font="bold 14px 'Courier New', monospace";
+  const maxLabel=isMaxCleared?"MAX":(maxLv?`LV.${maxLv}`:"-");
+  ctx.fillText(`MAX CLEAR: ${maxLabel}   BEST REN: ${d.cpuBestRen}   PLAY: ${d.played}`,40,104,520);
+
   const tiers=[
     {name:"EASY",range:[1,20],side:"表",col:"#8cff8c"},{name:"NORMAL",range:[21,40],side:"表",col:"#72d6ff"},{name:"HARD",range:[41,60],side:"表",col:"#ffe45c"},
-    {name:"VERY HARD",range:[61,75],side:"裏",col:"#ff9f2e"},{name:"MASTER",range:[76,90],side:"裏",col:"#ff5268"},{name:"GOD",range:[91,100],side:"裏",col:"#ffe45c"}
+    {name:"VERY HARD",range:[61,75],side:"裏",col:"#ff9f2e"},{name:"MASTER",range:[76,90],side:"裏",col:"#ff5268"},{name:"GOD / MAX",range:[91,101],side:"裏",col:"#fff3a1"}
   ];
   tiers.forEach((t,i)=>{
     const x=40+(i%3)*176,y=138+Math.floor(i/3)*82;
     let cleared=0;for(let lv=t.range[0];lv<=t.range[1];lv++)if((lc[String(lv)]||0)>0)cleared++;
     const total=t.range[1]-t.range[0]+1;
-    ctx.fillStyle="#100f22";ctx.fillRect(x,y,162,68);
-    ctx.strokeStyle=cleared>=total?t.col:"#514d7d";ctx.lineWidth=2;ctx.strokeRect(x,y,162,68);
+    ctx.fillStyle=isMaxCleared?"rgba(24,17,4,0.86)":"#100f22";
+    ctx.fillRect(x,y,162,68);
+    ctx.strokeStyle=cleared>=total?t.col:(isMaxCleared?"#d4af37":"#514d7d");
+    ctx.lineWidth=2;ctx.strokeRect(x,y,162,68);
     ctx.fillStyle=t.col;ctx.font="bold 12px 'Courier New', monospace";ctx.fillText(`[${t.side}] ${t.name}`,x+10,y+24,142);
     ctx.fillStyle="#fff8d8";ctx.font="bold 18px 'Courier New', monospace";ctx.fillText(`${cleared} / ${total}`,x+10,y+50,142);
   });
