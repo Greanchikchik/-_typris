@@ -832,6 +832,8 @@ function startBattle(){
   game.running=true;game.paused=false;game.start=Date.now();
   if(!game.you.fall)spawn(game.you);
   if(!game.cpu.fall)spawn(game.cpu);
+  $("youCharaImg").src = mascotDataUrl("open", charaColorKey);
+  $("cpuCharaImg").src = mascotDataUrl("open", "sky");
   $("feedback").textContent="直接入力でスタート";
   SFX.play("start");AudioEngine.startBgm(game.fallMs);
   if(tick)clearInterval(tick);tick=setInterval(loop,50);render();
