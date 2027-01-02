@@ -748,7 +748,12 @@ function romanCandidates(reading,extra=[]){
       opts=base.map(x=>x[0]).filter(x=>/[bcdfghjklmpqrstvwxyz]/.test(x));
       if(!opts.length)opts=["xtu","ltu"];i++;
     }else if(i+1<s.length&&COMBO[s.slice(i,i+2)]){opts=COMBO[s.slice(i,i+2)];i+=2;}
-    else if(ch==="ん"){opts=(i===s.length-1)?["n","nn","xn"]:(/^[あいうえおやゆよなにぬねの]/.test(s[i+1])?["nn","xn","n'"]:["n","nn","xn","n'"]);i++;}
+    else if(ch==="ん"){
+  const isLast=i===s.length-1;
+  const next=s[i+1]||"";
+  opts=(isLast||/^[あいうえおやゆよなにぬねのん]/.test(next))?["nn","xn"]:["n","nn","xn"];
+  i++;
+}
     else{opts=MAP[ch]||[];i++;}
     if(!opts.length)opts=[ch];
     states=states.flatMap(a=>opts.map(b=>a+b));
