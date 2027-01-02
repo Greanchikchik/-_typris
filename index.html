@@ -350,7 +350,6 @@ body.tutorial-solo .player.cpu{display:none}
  <button class="menu-btn" id="homeFriend" disabled aria-disabled="true" title="現在開発中です"><span>♟ フレンド対戦（実装予定）</span><small>COMING SOON</small></button>
  <button class="menu-btn" id="homeTutorial"><span>▣ チュートリアル</span><small>PRACTICE</small></button>
  <button class="menu-btn" id="homeFeedback" type="button"><span>✉ お問い合わせ</span><small>お気軽にどうぞ</small></button>
- <button class="menu-btn" id="homeCard"><span>★ クリアカード</span><small>SAVE / VIEW</small></button>
  <button class="menu-btn" id="homeSettings" type="button"><span>♪ サウンド設定</span><small>SOUND</small></button>
  </div></div><div id="homeRecord" class="home-sub"></div><div class="home-sub">PRESS START TO CHALLENGE THE CPU</div>
 </section>
@@ -1617,18 +1616,6 @@ if (fbBtn && fbDlg) {
 <p><strong>対人対戦：</strong>現在は未実装です。将来のアップデートで対応予定です。現時点でサーバーの起動やアプリのインストールは必要ありません。</p>
 <p><strong>スマートフォン：</strong>画面表示には対応していますが、画面内キーボードでのゲーム入力は未対応です。</p>
 </footer>
-<dialog id="cardDlg" class="pixel-dialog">
-  <div class="dlg-head"><strong>★ プレイヤー クリアカード</strong><button onclick="document.getElementById('cardDlg').close()">とじる</button></div>
-  <div class="dlg-body">
-    <p class="muted" id="cardIdLine" style="text-align:center;margin:0 0 6px"></p>
-    <div class="card-canvas-wrap"><canvas id="clearCardCanvas" width="600" height="360"></canvas></div>
-    <div class="setup-actions">
-      <button class="big-action" id="downloadCardBtn">PNGで保存</button>
-      <button class="secondary-action" id="closeCardBtn">ホームへ戻る</button>
-    </div>
-    <p class="muted" style="text-align:center;margin-top:8px">※完全無料・ブラウザ内保存（localStorage）。個人情報ゼロのランダムIDで管理されます。</p>
-  </div>
-</dialog>
 
 <script>
 // ===== TYPERIS v21: 6-tier CPU / Clear Card / Friend 1vs1 =====
