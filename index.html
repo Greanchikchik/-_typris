@@ -917,7 +917,13 @@ function clearItem(s,who){
   }
   if(tutorial.active&&who==="you"){
     tutorial.clearsInStep++;
-    if(tutorial.step===1&&tutorial.clearsInStep>=1){tutorial.step=2;tutorial.clearsInStep=0;updateTutorialUi();}
+    if(tutorial.step===1&&tutorial.clearsInStep>=1){
+      tutorial.step=2;tutorial.clearsInStep=0;updateTutorialUi();
+    }else if(tutorial.step===2&&tutorial.clearsInStep>=2){
+      tutorial.active=false;updateTutorialUi();
+      endGame("you");
+      return;
+    }
   }
   const every=courseInfo(s.course,s.stack.length>=10).attackEvery;
   if(s.atk>=every){
@@ -926,6 +932,7 @@ function clearItem(s,who){
     const cancel=Math.min(s.pending,n);s.pending-=cancel;const rem=n-cancel;
     if(rem>0){const target=who==="you"?"cpu":"you";game[target].pending+=rem;SFX.play("attack");}
   }
+}
 }
 function cpuAct(dt){
   const s=game.cpu;if(!s.stack.length)return;
@@ -1037,7 +1044,9 @@ function startTutorial(){
 function updateTutorialUi(){
   if(!tutorial.active){$("tutorialBox").classList.add("hidden");document.body.classList.remove("tutorial-solo");return;}
   $("tutorialStep").textContent=`チュートリアル STEP ${tutorial.step}`;
-  $("tutorialMsg").textContent=tutorial.step===1?"画面のお題を1つ打ち切ってみよう。":"続けてお題を打ってゲージをためよう。同じお題で3回ミスするとおじゃまが降ってきます。";
+  $("tutorialMsg").textContent=tutorial.step===1
+    ?"画面のお題を1つ打ち切ってみよう。"
+    :"あと2回お題を打ち切ると練習クリア！（3回ミスでおじゃまが降ってきます）";
 }
 function openSetup(){
   if(game?.running)return;
