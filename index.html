@@ -1601,7 +1601,15 @@ $("homeTutorial").onclick=startTutorial;$("homeSettings").onclick=()=>{syncSound
 $("setupStart").onclick=enterBattle;$("setupBack").onclick=()=>$('setupDlg').close();$("setupCourse").onchange=updateSetupLabels;document.querySelectorAll("[data-setup-lv]").forEach(btn=>btn.onclick=()=>{setCpuLevel(Number(btn.dataset.setupLv),true);updateSetupLabels();});$("setupDrumWrap").addEventListener("wheel",e=>{e.preventDefault();setCpuLevel(cpuLevelNum+(e.deltaY>0?1:-1),true);updateSetupLabels();},{passive:false});
 $("resumeBtn").onclick=resumeGame;$("quitBtn").onclick=()=>{$("pauseDlg").close();$("homeConfirmDlg").showModal();};
 $("pauseDlg").addEventListener("cancel",e=>{e.preventDefault();resumeGame();});if($("helpDlg"))$("helpDlg").addEventListener("close",()=>{if(game?.running&&game.paused&&!$("pauseDlg").open)$("pauseDlg").showModal();});$("rematchBtn").onclick=()=>{$('resultDlg').close();if(tutorialResult){startTutorial();return;}resetGame();beginCountdown();};$("resultHomeBtn").onclick=goHome;$("confirmHomeBtn").onclick=()=>{ $("homeConfirmDlg").close();if(tick){clearInterval(tick);tick=null;}game.running=false;goHome();};$("cancelHomeBtn").onclick=()=>{$("homeConfirmDlg").close();if(game?.running){game.paused=true;$("pauseDlg").showModal();}};
-
+const fbBtn = document.getElementById("homeFeedback");
+const fbDlg = document.getElementById("feedbackDlg");
+if (fbBtn && fbDlg) {
+  fbBtn.addEventListener("click", () => {
+    const status = document.getElementById("fbStatus");
+    if (status) status.textContent = "";
+    fbDlg.showModal();
+  });
+}
 </script>
 
 <footer class="environment-footer" id="environmentFooter" aria-label="動作環境">
