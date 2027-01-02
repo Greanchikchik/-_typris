@@ -927,7 +927,7 @@ function updateActiveGarbage(key,now=performance.now()){
   // おじゃまが一番下＝次に処理する位置へ来た瞬間に2秒スタン開始。
   if(!s.garbageStunUntil){
     s.garbageStunUntil=now+2000;
-    if(key==="you")$("feedback").textContent="おじゃま！最下段で2秒間硬直中…";
+    if(key==="you")$("feedback").textContent="おじゃま！硬直中…";
     SFX.play("land");
   }else if(now>=s.garbageStunUntil){
     s.stack.shift();
@@ -988,7 +988,7 @@ function missItem(side,item,who){
   if(item.missCount>=3){
     side.stack.shift();side.pending++;
     if(who==="you"){
-      $("feedback").textContent="3回ミス！おじゃまが1秒で落下！最下段に来ると2秒間入力できません";
+      $("feedback").textContent="3回ミス！おじゃま落下！";
       if(tutorial.active&&tutorial.step===3){
         tutorial.step3Misses++;
         if(tutorial.step3Misses>=1){
@@ -1229,7 +1229,7 @@ function renderSide(key){
   if(key==="you"){
     const isGarbage=!!(cur&&cur.garbage);
     const isStunned=isGarbage&&s.garbageStunUntil>0;
-    $("nowWord").textContent=cur?(isGarbage?(isStunned?"■ おじゃま硬直中 ■":"■ おじゃま ■"):cur.word):"---";
+    $("nowWord").textContent=cur?(isGarbage?(isStunned?"■ 硬直中 ■":"■ ーーー ■"):cur.word):"---";
     $("nowReading").textContent=cur?(isGarbage?"読み：スタン中":"読み："+cur.reading):"読み：---";
     if(cur&&!isGarbage){
       const base=cur.romas[0]||"";
